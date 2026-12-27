@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: turi-tukan:latest
+    image: ghcr.io/rentricha/turi-tukan:latest
     container_name: turi-tukan
     ports:
       - "3000:3000"
