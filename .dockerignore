@@ -15,7 +15,6 @@ yarn-error.log*
 Dockerfile
 docker-compose.yml
 .dockerignore
-nginx.conf.template
 firestore.rules
 firebase-blueprint.json
 metadata.json
