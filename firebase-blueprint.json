@@ -1,0 +1,305 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna, hak akses peran, dan relasi otomatis antarpengguna tanpa PII (email/telepon dipisah ke subkoleksi private).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "maxLength": 50, "pattern": "^[a-z0-9_]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["siswa", "guru", "orang_tua", "admin"] },
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 40 },
+        "parentUid": { "type": "string", "maxLength": 128 },
+        "parentName": { "type": "string", "maxLength": 100 },
+        "teacherClassIds": { "type": "array", "description": "Maksimal 10 ID kelas yang diampu guru." },
+        "linkedStudentIds": { "type": "array", "description": "Maksimal 10 ID siswa yang ditautkan ke orang tua." },
+        "linkedProfileUid": { "type": "string", "maxLength": 128 },
+        "studentNumber": { "type": "string", "maxLength": 30 },
+        "nisn": { "type": "string", "maxLength": 20 },
+        "birthPlaceDate": { "type": "string", "maxLength": 80 },
+        "employeeNo": { "type": "string", "maxLength": 30 },
+        "hasEmailAccount": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "UserContactPrivate": {
+      "title": "UserContactPrivate",
+      "description": "Data PII terisolasi milik pengguna (email akun Google dan nomor telepon).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updatedAt"]
+    },
+    "AccountInvitation": {
+      "title": "AccountInvitation",
+      "description": "Pendaftaran akun berbasis email Google agar user baru otomatis terkoneksi dengan peran, kelas, guru, atau anak yang telah ditetapkan admin.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "username": { "type": "string", "maxLength": 50, "pattern": "^[a-z0-9_]+$" },
+        "targetProfileUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["siswa", "guru", "orang_tua", "admin"] },
+        "classId": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 40 },
+        "parentUid": { "type": "string", "maxLength": 128 },
+        "parentName": { "type": "string", "maxLength": 100 },
+        "teacherClassIds": { "type": "array", "description": "Maksimal 10 ID kelas." },
+        "linkedStudentIds": { "type": "array", "description": "Maksimal 10 ID siswa." },
+        "studentNumber": { "type": "string", "maxLength": 30 },
+        "nisn": { "type": "string", "maxLength": 20 },
+        "birthPlaceDate": { "type": "string", "maxLength": 80 },
+        "employeeNo": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["pending", "claimed"] },
+        "claimedByUid": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "targetProfileUid", "fullName", "role", "status", "updatedAt"]
+    },
+    "SchoolClass": {
+      "title": "SchoolClass",
+      "description": "Data rombongan belajar sekolah.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "gradeLevel": { "type": "number" },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "teacherUid": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 100 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "gradeLevel", "academicYear", "isActive", "createdAt", "updatedAt"]
+    },
+    "KindnessTheme": {
+      "title": "KindnessTheme",
+      "description": "Tema kebaikan harian Senin–Sabtu sesuai Lampiran A PRD.",
+      "type": "object",
+      "properties": {
+        "themeName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "weekday": { "type": "number", "description": "1=Senin .. 6=Sabtu" },
+        "weekdayLabel": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "exampleActions": { "type": "array", "description": "Maksimal 6 contoh kegiatan." },
+        "illustrationKey": { "type": "string", "enum": ["friends", "teacher", "nature", "help", "share", "family"] },
+        "status": { "type": "string", "enum": ["active", "conditional", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["themeName", "weekday", "weekdayLabel", "description", "exampleActions", "illustrationKey", "status", "createdAt", "updatedAt"]
+    },
+    "KindnessReport": {
+      "title": "KindnessReport",
+      "description": "Laporan kegiatan kebaikan harian siswa (1 laporan utama per siswa per tanggal).",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 40 },
+        "themeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "themeName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "activityDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "actionSummary": { "type": "string", "maxLength": 160 },
+        "story": { "type": "string", "maxLength": 1500 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "photoConsent": { "type": "boolean" },
+        "hasLocalPhoto": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "submitted", "revision", "approved"] },
+        "latestTeacherNote": { "type": "string", "maxLength": 600 },
+        "verifiedByUid": { "type": "string", "maxLength": 128 },
+        "verifiedByName": { "type": "string", "maxLength": 100 },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "parentConfirmed": { "type": "boolean" },
+        "parentNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentName", "classId", "className", "themeId", "themeName", "activityDate", "actionSummary", "story", "status", "parentConfirmed", "createdAt", "updatedAt"]
+    },
+    "VerificationRecord": {
+      "title": "VerificationRecord",
+      "description": "Riwayat keputusan verifikasi guru pada laporan kebaikan.",
+      "type": "object",
+      "properties": {
+        "teacherUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "decision": { "type": "string", "enum": ["approved", "revision"] },
+        "note": { "type": "string", "maxLength": 600 },
+        "verifiedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherUid", "teacherName", "decision", "note", "verifiedAt"]
+    },
+    "ParentConfirmation": {
+      "title": "ParentConfirmation",
+      "description": "Konfirmasi pendampingan dan semangat dari orang tua/wali.",
+      "type": "object",
+      "properties": {
+        "parentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "parentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "confirmed": { "type": "boolean" },
+        "note": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentUid", "parentName", "confirmed", "note", "createdAt"]
+    },
+    "Reward": {
+      "title": "Reward",
+      "description": "Master lencana apresiasi non-kompetitif.",
+      "type": "object",
+      "properties": {
+        "rewardName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "criteriaLeaves": { "type": "number" },
+        "iconKey": { "type": "string", "enum": ["sprout", "leaf", "flower", "sun", "heart", "award"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rewardName", "description", "criteriaLeaves", "iconKey", "active", "createdAt", "updatedAt"]
+    },
+    "StudentReward": {
+      "title": "StudentReward",
+      "description": "Lencana yang berhasil diperoleh siswa berdasarkan laporan disetujui.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rewardId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rewardName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "iconKey": { "type": "string", "enum": ["sprout", "leaf", "flower", "sun", "heart", "award"] },
+        "earnedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "classId", "rewardId", "rewardName", "iconKey", "earnedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Notifikasi untuk siswa, guru, orang tua, atau admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "type": { "type": "string", "enum": ["info", "approved", "revision", "reminder", "parent"] },
+        "isRead": { "type": "boolean" },
+        "relatedReportId": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "isRead", "createdAt"]
+    },
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "Identitas lengkap sekolah, pimpinan, logo, dan pengaturan periode program.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "npsn": { "type": "string", "maxLength": 20 },
+        "schoolLevel": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 200 },
+        "city": { "type": "string", "maxLength": 80 },
+        "province": { "type": "string", "maxLength": 80 },
+        "postalCode": { "type": "string", "maxLength": 12 },
+        "schoolPhone": { "type": "string", "maxLength": 30 },
+        "schoolEmail": { "type": "string", "maxLength": 120 },
+        "website": { "type": "string", "maxLength": 200 },
+        "principalName": { "type": "string", "maxLength": 100 },
+        "principalNip": { "type": "string", "maxLength": 40 },
+        "coordinatorName": { "type": "string", "maxLength": 100 },
+        "motto": { "type": "string", "maxLength": 200 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "hasLocalLogo": { "type": "boolean" },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "periodStart": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "periodEnd": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "saturdayActive": { "type": "boolean" },
+        "specialThemeNote": { "type": "string", "maxLength": 200 },
+        "seededInitialData": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["schoolName", "academicYear", "periodStart", "periodEnd", "saturdayActive", "updatedAt", "updatedBy"]
+    },
+    "SheetsSyncConfig": {
+      "title": "SheetsSyncConfig",
+      "description": "Konfigurasi privat khusus admin untuk sinkronisasi dua arah antara Firebase Firestore dan Google Sheets Apps Script.",
+      "type": "object",
+      "properties": {
+        "webAppUrl": { "type": "string", "maxLength": 500 },
+        "syncSecret": { "type": "string", "maxLength": 160 },
+        "autoSync": { "type": "boolean" },
+        "spreadsheetName": { "type": "string", "maxLength": 160 },
+        "lastSyncAt": { "type": "string", "format": "date-time" },
+        "lastDirection": { "type": "string", "enum": ["none", "push", "pull", "merge"] },
+        "lastSummary": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["webAppUrl", "syncSecret", "autoSync", "updatedAt", "updatedBy"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil pengguna dan atribut RBAC + relasi otomatis (tanpa PII email/telepon)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserContactPrivate" },
+      "description": "Kontak pribadi (email/telepon) terisolasi hanya untuk pemilik dan admin."
+    },
+    "/account_invitations/{inviteId}": {
+      "schema": { "$ref": "#/entities/AccountInvitation" },
+      "description": "Undangan akun email Google yang dibuat admin untuk penautan otomatis saat pengguna login pertama kali."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/SchoolClass" },
+      "description": "Daftar rombongan belajar."
+    },
+    "/kindness_themes/{themeId}": {
+      "schema": { "$ref": "#/entities/KindnessTheme" },
+      "description": "Tema kebaikan harian Senin–Sabtu."
+    },
+    "/kindness_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/KindnessReport" },
+      "description": "Laporan harian kebaikan siswa (ID deterministik studentUid_activityDate)."
+    },
+    "/kindness_reports/{reportId}/verifications/{verifyId}": {
+      "schema": { "$ref": "#/entities/VerificationRecord" },
+      "description": "Riwayat verifikasi guru per laporan."
+    },
+    "/kindness_reports/{reportId}/confirmations/{confirmId}": {
+      "schema": { "$ref": "#/entities/ParentConfirmation" },
+      "description": "Riwayat konfirmasi pendampingan orang tua."
+    },
+    "/rewards/{rewardId}": {
+      "schema": { "$ref": "#/entities/Reward" },
+      "description": "Master lencana apresiasi."
+    },
+    "/student_rewards/{studentRewardId}": {
+      "schema": { "$ref": "#/entities/StudentReward" },
+      "description": "Lencana yang telah diterima siswa."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Notifikasi personal per pengguna."
+    },
+    "/school_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SchoolSettings" },
+      "description": "Identitas lengkap sekolah, logo, pimpinan, dan pengaturan periode."
+    },
+    "/integrations/{docId}": {
+      "schema": { "$ref": "#/entities/SheetsSyncConfig" },
+      "description": "Konfigurasi sinkronisasi privat khusus admin (URL Apps Script dan token sinkronisasi)."
+    }
+  }
+}

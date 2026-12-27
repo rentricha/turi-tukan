@@ -1,0 +1,2702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TURI TUKAN — Satu Hari Satu Kebaikan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #F6F8F7;
+      --surface: #FFFFFF;
+      --border: #E1E8E4;
+      --border-strong: #D4DFD9;
+      --ink: #14201B;
+      --muted: #506159;
+      --forest-50: #EFF8F3;
+      --forest-100: #D6EDE0;
+      --forest-200: #B0DCC4;
+      --forest-500: #1B8553;
+      --forest-600: #146C43;
+      --forest-700: #0F5132;
+      --forest-800: #0C4128;
+      --danger: #991B1B;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --warn: #92400E;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --font-display: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 12px;
+      --radius-lg: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { font-family: var(--font-sans); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    section[id] { scroll-margin-top: 84px; }
+    a { color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .container-wide { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .container-narrow { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    @media (max-width: 640px) {
+      .container, .container-wide, .container-narrow { padding: 0 16px; }
+    }
+
+    /* Header Top Bar (matches App.tsx & WelcomeScreen.tsx 3-zone contract) */
+    header.topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; padding: 14px 0;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 700; letter-spacing: -0.02em;
+      color: var(--forest-700); text-decoration: none; white-space: nowrap; flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 24px;
+      font-size: 14px; font-weight: 500; color: var(--muted);
+    }
+    .nav-links a { text-decoration: none; white-space: nowrap; transition: color 150ms; }
+    .nav-links a:hover { color: var(--forest-700); }
+    .header-meta {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--muted);
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    @media (max-width: 768px) {
+      .nav-links, .header-meta { display: none; }
+    }
+
+    /* Admin Role Preview Switcher Strip (matches App.tsx) */
+    .preview-strip {
+      background: var(--forest-50);
+      border-bottom: 1px solid var(--forest-100);
+    }
+    .preview-strip-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 8px 0;
+    }
+    .preview-pill-group {
+      display: flex; align-items: center; gap: 4px;
+      padding: 2px; background: rgba(255,255,255,0.85);
+      border: 1px solid var(--forest-100); border-radius: 8px;
+    }
+    .preview-pill-btn {
+      padding: 5px 12px; border: none; border-radius: 6px;
+      font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+      background: transparent; color: var(--muted); cursor: pointer;
+      white-space: nowrap; transition: all 150ms;
+    }
+    .preview-pill-btn:hover { color: var(--forest-700); }
+    .preview-pill-btn.active { background: var(--forest-600); color: #FFFFFF; }
+    .preview-select {
+      width: auto; padding: 5px 10px; font-size: 12px; font-weight: 500;
+      border: 1px solid var(--forest-200); border-radius: 6px; background: #FFFFFF;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 16px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink); font-family: var(--font-sans);
+      font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none;
+      white-space: nowrap; transition: background 150ms, border-color 150ms, color 150ms;
+    }
+    .btn:hover:not(:disabled) { background: var(--bg); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--forest-600); color: #FFFFFF; border-color: var(--forest-600);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--forest-700); border-color: var(--forest-700); }
+    .btn-soft { background: var(--forest-50); color: var(--forest-700); border-color: var(--forest-200); font-weight: 600; }
+    .btn-soft:hover:not(:disabled) { background: var(--forest-100); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); font-weight: 600; }
+    .btn-danger:hover:not(:disabled) { background: #FEE2E2; }
+    .btn-white { background: #FFFFFF; color: var(--forest-700); border-color: #FFFFFF; font-weight: 600; padding: 12px 24px; font-size: 14px; }
+    .btn-white:hover:not(:disabled) { background: var(--forest-50); }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-block { width: 100%; padding: 11px 20px; font-size: 14px; }
+
+    /* Cards & Layout Grids */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .card-lg {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px;
+    }
+    .card-soft {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-4-wide { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: start; padding: 56px 0 64px;
+    }
+    .admin-layout {
+      display: grid; grid-template-columns: 260px minmax(0, 1fr);
+      gap: 24px; align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .hero-grid, .admin-layout { grid-template-columns: 1fr; gap: 24px; }
+      .hero-login-col { order: -1; }
+      .hero-login-col .card-lg { margin: 0 auto !important; }
+      .grid-3, .grid-4-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-4, .grid-4-wide { grid-template-columns: 1fr; }
+      .hero-grid { padding: 24px 0 36px; }
+      .card-lg { padding: 20px; }
+      #login-user, #login-pass { font-size: 16px; padding-top: 12px; padding-bottom: 12px; }
+    }
+
+    /* Admin Sidebar Navigation (matches AdminView.tsx) */
+    .admin-sidebar {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+      position: sticky; top: 112px;
+    }
+    @media (max-width: 1024px) {
+      .admin-sidebar { position: static; }
+    }
+    .admin-sidebar-head {
+      padding: 0 8px 12px; margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-nav-btn {
+      width: 100%; text-align: left; display: flex; align-items: center; gap: 9px;
+      padding: 9px 12px; border: none; border-radius: 8px;
+      background: transparent; color: var(--muted);
+      font-family: var(--font-sans); font-size: 13.5px; font-weight: 500;
+      cursor: pointer; transition: background 150ms, color 150ms;
+      margin-bottom: 2px;
+    }
+    .admin-nav-btn:hover { background: var(--bg); color: var(--ink); }
+    .admin-nav-btn.active { background: var(--forest-50); color: var(--forest-700); font-weight: 600; }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+      background: #EBF1EE; border-radius: 10px;
+    }
+    .tab-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border: none; border-radius: 7px;
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 500;
+      background: transparent; color: var(--muted); cursor: pointer;
+      white-space: nowrap; transition: all 150ms;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      background: #FFFFFF; color: var(--forest-700); font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+
+    /* Forms */
+    label {
+      display: block; font-size: 12px; font-weight: 500;
+      color: var(--ink); margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--border-strong);
+      border-radius: 8px; font-size: 14px; font-family: var(--font-sans);
+      background: #FFFFFF; color: var(--ink); transition: border-color 150ms;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--forest-600);
+      box-shadow: 0 0 0 3px rgba(20,108,67,0.1);
+    }
+    input:disabled, textarea:disabled, select:disabled { background: var(--bg); color: var(--muted); }
+    textarea { resize: vertical; min-height: 92px; }
+    .input-wrap { position: relative; }
+    .input-wrap input { padding-right: 44px; }
+    .input-eye-btn {
+      position: absolute; top: 0; right: 0; bottom: 0; width: 42px;
+      border: none; background: transparent; color: var(--muted);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; border-radius: 0 8px 8px 0;
+    }
+    .input-eye-btn:hover { color: var(--forest-700); }
+    .checkbox-row {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 500; color: var(--ink); cursor: pointer;
+    }
+    .checkbox-row input { width: auto; accent-color: var(--forest-600); cursor: pointer; }
+
+    /* Typography helpers */
+    .hero-h1 {
+      font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.12;
+      font-weight: 700; color: var(--ink); max-width: 18ch;
+    }
+    .section-h2 { font-size: clamp(1.5rem, 2.4vw, 1.875rem); font-weight: 700; color: var(--ink); }
+    .card-h3 { font-size: 17px; font-weight: 700; color: var(--ink); }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .mono { font-family: var(--font-mono); }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; color: var(--forest-600); margin: 0 0 6px;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .metric-val {
+      font-family: var(--font-display); font-size: 28px; font-weight: 700;
+      font-variant-numeric: tabular-nums; color: var(--ink); margin-top: 4px;
+    }
+    .metric-val.green { color: var(--forest-700); }
+    .metric-val.amber { color: var(--warn); }
+
+    /* Status Labels (no pill clutter, clean typographic emphasis matching StatusText.tsx) */
+    .status-approved { color: #0F5132; font-weight: 600; font-size: 12px; }
+    .status-submitted { color: #92400E; font-weight: 600; font-size: 12px; }
+    .status-revision { color: #991B1B; font-weight: 600; font-size: 12px; }
+    .status-draft { color: var(--muted); font-weight: 600; font-size: 12px; }
+
+    /* Alerts & Toasts */
+    .alert {
+      padding: 12px 14px; border-radius: 8px; font-size: 13px; line-height: 1.5;
+      border: 1px solid var(--border); display: flex; align-items: flex-start; gap: 8px;
+    }
+    .alert-error { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .alert-success { background: var(--forest-50); border-color: var(--forest-200); color: var(--forest-700); }
+    .alert-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 60; max-width: 380px;
+      background: var(--forest-700); color: #FFFFFF; padding: 12px 16px;
+      border-radius: 10px; font-size: 13px; font-weight: 500;
+      box-shadow: 0 10px 24px rgba(8,45,28,0.22);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--border);
+      border-radius: var(--radius); background: #FFFFFF;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 11px 14px; text-align: left;
+      border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      background: var(--bg); white-space: nowrap;
+    }
+
+    /* Sections */
+    .section-white {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 0;
+    }
+    .section-pad { padding: 64px 0; }
+    .banner-dark {
+      background: var(--forest-700); color: #FFFFFF;
+      border-radius: var(--radius-lg); padding: 36px 40px;
+      display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center;
+    }
+    @media (max-width: 768px) {
+      .banner-dark { grid-template-columns: 1fr; padding: 28px 24px; }
+    }
+    footer.site-footer {
+      background: #FFFFFF; border-top: 1px solid var(--border); padding: 24px 0;
+    }
+
+    /* Kindness Tree (exact match to KindnessTree.tsx) */
+    .tree-stage-box {
+      width: 100%; max-width: 340px; height: 248px; margin: 0 auto;
+      border-radius: 16px; background: var(--forest-50);
+      border: 1px solid var(--forest-100);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .tree-compact-box {
+      width: 112px; height: 96px; flex-shrink: 0;
+      border-radius: 12px; background: var(--forest-50);
+      border: 1px solid var(--forest-100);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .tree-compact-row { display: flex; align-items: center; gap: 16px; }
+    .progress-track {
+      height: 8px; width: 100%; border-radius: 999px;
+      background: var(--border); overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: var(--forest-600);
+      border-radius: 999px; transition: width 400ms ease;
+    }
+    @keyframes gentle-sway {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.2deg); }
+    }
+    @keyframes leaf-pop {
+      0% { opacity: 0; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .tree-sway { transform-origin: bottom center; animation: gentle-sway 7s ease-in-out infinite; }
+    .leaf-pop { transform-box: fill-box; transform-origin: center; animation: leaf-pop 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .tree-sway, .leaf-pop { animation: none; }
+    }
+
+    /* Theme Illustration wrapper */
+    .theme-illus { width: 100%; height: 144px; display: block; margin-bottom: 14px; }
+    .theme-illus-sm { width: 100%; height: 132px; display: block; }
+
+    /* Bar Chart (lightweight SVG/CSS mirror of Recharts BarChart) */
+    .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: 160px 1fr 36px; gap: 12px; align-items: center; font-size: 12.5px; }
+    @media (max-width: 640px) { .bar-row { grid-template-columns: 115px 1fr 28px; } }
+    .bar-track { height: 22px; background: var(--bg); border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; background: var(--forest-600); border-radius: 5px; transition: width 350ms ease; }
+    .bar-fill.alt { background: var(--forest-500); }
+
+    /* Calendar Grid for Student History */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .cal-head { text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); padding: 4px 0; }
+    .cal-cell {
+      min-height: 46px; border: 1px solid var(--border); border-radius: 8px;
+      padding: 4px 6px; font-size: 11px; background: #FFFFFF;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cal-cell.empty { background: transparent; border-color: transparent; }
+    .cal-cell.approved { background: var(--forest-50); border-color: var(--forest-200); color: var(--forest-700); }
+    .cal-cell.submitted { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .cal-cell.revision { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .cal-cell.today { outline: 2px solid var(--forest-600); outline-offset: -1px; }
+
+    /* Helpers */
+    .row-between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .row-end { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+    .divider { height: 1px; background: var(--border); margin: 18px 0; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-12 { margin-bottom: 12px; }
+    .mb-16 { margin-bottom: 16px; }
+    .mb-20 { margin-bottom: 20px; }
+    .mb-24 { margin-bottom: 24px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-20 { margin-top: 20px; }
+    .mt-24 { margin-top: 24px; }
+    .text-center { text-align: center; }
+    .page-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .page-h1 { font-size: 24px; font-weight: 700; color: var(--ink); }
+    .print-only { display: none; }
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      body { background: #FFFFFF !important; color: #14201B !important; }
+      .card, .table-wrap { border: 1px solid #D1D5DB !important; box-shadow: none !important; break-inside: avoid; }
+      .admin-layout { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'DM Sans',system-ui,sans-serif;color:#506159;font-size:14px;gap:12px;">
+      <svg width="40" height="40" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="9" fill="#146C43"/>
+        <path d="M18 26.5V15.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18 16.5C14 16.5 11 13.8 11 10C14.8 10 17.5 12.6 18 16.5Z" fill="#B0DCC4"/>
+        <path d="M18 14.5C22 14.5 25 11.8 25 8C21.2 8 18.5 10.6 18 14.5Z" fill="#FFFFFF"/>
+        <path d="M14.5 26.5H21.5" stroke="#B0DCC4" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>Memuat TURI TUKAN...</span>
+    </div>
+  </div>
+  <div id="toast" class="toast" style="display:none;"></div>
+
+  <script>
+    // Penangkap error global agar tidak pernah layar putih kosong
+    window.addEventListener('error', function (ev) {
+      const root = document.getElementById('app');
+      if (root && (!root.innerHTML || root.innerText.indexOf('Memuat TURI TUKAN') !== -1)) {
+        root.innerHTML = '<div style="max-width:560px;margin:60px auto;padding:20px;border:1px solid #FECACA;background:#FEF2F2;color:#991B1B;border-radius:12px;font-family:sans-serif;font-size:13px;">'
+          + '<strong>Terjadi kesalahan saat memuat tampilan:</strong><br/>'
+          + String(ev && ev.message ? ev.message : 'Unknown error')
+          + '</div>';
+      }
+    });
+
+    function safeGetToken() {
+      try { return window.localStorage.getItem('turitukan_gas_token') || ''; } catch (e) { return ''; }
+    }
+    function safeSetToken(val) {
+      try {
+        if (val) window.localStorage.setItem('turitukan_gas_token', val);
+        else window.localStorage.removeItem('turitukan_gas_token');
+      } catch (e) {}
+    }
+
+    // ========================================================================
+    // STATE
+    // ========================================================================
+    const state = {
+      token: safeGetToken(),
+      loading: true,
+      busy: false,
+      error: '',
+      publicData: { uiTexts: {}, settings: {}, themes: [] },
+      ws: null,
+      // Admin role preview switcher (mirrors App.tsx)
+      viewRole: 'admin',
+      previewUserUid: '',
+      // Per-role tabs
+      tab: 'ringkasan',
+      studentTab: 'beranda',
+      studentHistoryMode: 'daftar',
+      teacherTab: 'ringkasan',
+      parentTab: 'beranda',
+      parentChildUid: '',
+      // Filters & forms
+      editingUser: null,
+      editingClass: null,
+      editingTheme: null,
+      editingReward: null,
+      teacherFilterClass: 'all',
+      teacherFilterStatus: 'all',
+      teacherSearch: '',
+      verifyErrors: {},
+      verifyDraftNotes: {},
+      verifyingReportId: '',
+      adminFilterClass: 'all',
+      adminFilterStatus: 'all',
+      userRoleFilter: 'all',
+      userStatusFilter: 'all',
+      userSearch: '',
+      detailUserUid: '',
+      confirmDeleteUid: '',
+      confirmClearReports: false,
+      textSearch: '',
+      lastLoginUser: '',
+      showPassword: false,
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(),
+      // Firebase bidirectional sync state
+      syncConfig: null,
+      syncSecretVisible: false,
+      syncLoading: false,
+      syncError: '',
+    };
+
+    const ROLE_LABELS = {
+      admin: 'Admin Sekolah',
+      guru: 'Guru',
+      orang_tua: 'Orang Tua',
+      siswa: 'Siswa',
+    };
+    const DEFAULT_PASS = { admin: 'adm_123', guru: 'gr_123', orang_tua: 'ot_123', siswa: 'sw_123' };
+    const ROLE_PREFIX = { admin: 'adm_', guru: 'gr_', orang_tua: 'ot_', siswa: 'sw_' };
+    const INDO_MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const INDO_DAYS = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+    const DEFAULT_TEXTS = {
+      app_title: 'TURI TUKAN',
+      app_subtitle: 'Satu Hari Satu Kebaikan',
+      app_tagline_badge: 'Satu Hari Satu Kebaikan · Sekolah Dasar',
+      nav_themes: 'Tema Harian',
+      nav_roles: 'Peran Pengguna',
+      nav_principles: 'Prinsip Aman',
+      nav_login_btn: 'Masuk',
+      btn_logout: 'Keluar',
+      footer_left: 'TURI TUKAN · Satu Hari Satu Kebaikan',
+      footer_right: 'Program Pembiasaan Karakter Positif Sekolah Dasar',
+      hero_heading: 'Menumbuhkan kebiasaan baik setiap hari bersama sekolah dan keluarga',
+      hero_desc: 'Ruang refleksi dan pembiasaan karakter positif untuk siswa Sekolah Dasar. Setiap kebaikan yang diverifikasi guru menumbuhkan satu daun baru pada Pohon Kebaikan — tanpa pemeringkatan publik dan tanpa label negatif.',
+      hero_tree_caption: 'Ilustrasi pertumbuhan Pohon Kebaikan dari 8 laporan disetujui',
+      login_kicker: 'Akses Akun TURI TUKAN',
+      login_title: 'Masuk dengan Username & Password',
+      login_subtitle: 'Otomatis masuk ke halaman Admin, Guru, Orang Tua, atau Siswa sesuai kode username Anda.',
+      login_username_label: 'Username',
+      login_username_placeholder: 'Contoh: gr_rahma, ot_siti, sw_aisyah',
+      login_password_label: 'Password',
+      login_password_placeholder: 'Masukkan password akun',
+      login_submit_btn: 'Masuk Sekarang',
+      login_hint_title: 'Format username & password default:',
+      login_hint_admin: 'Admin (kode adm_)',
+      login_hint_guru: 'Guru (kode gr_)',
+      login_hint_ortu: 'Orang Tua (kode ot_)',
+      login_hint_siswa: 'Siswa (kode sw_)',
+      themes_section_title: 'Tema kebaikan harian Senin hingga Sabtu',
+      themes_section_desc: 'Jadwal pembiasaan terarah yang dapat disesuaikan oleh Admin sekolah mengikuti kalender akademik.',
+      roles_section_title: 'Kolaborasi empat peran dalam satu sistem',
+      roles_section_desc: 'Setiap pengguna hanya dapat melihat dan mengelola data sesuai kewenangannya.',
+      role_siswa_title: 'Siswa',
+      role_siswa_desc: 'Membaca tantangan harian, menulis cerita kebaikan, menyimpan draf, dan merawat Pohon Kebaikan.',
+      role_guru_title: 'Guru',
+      role_guru_desc: 'Memeriksa laporan kelas binaan, menyetujui atau meminta perbaikan dengan catatan ramah, serta mengunduh rekap.',
+      role_ortu_title: 'Orang Tua',
+      role_ortu_desc: 'Mendampingi kegiatan di rumah, memberi konfirmasi pendampingan, dan menuliskan pesan semangat.',
+      role_admin_title: 'Admin Sekolah',
+      role_admin_desc: 'Mengelola data kelas, pengguna, tema harian, arsip historis, lencana apresiasi, dan periode program.',
+      principle_kicker: 'Perlindungan Data & Pendidikan Karakter',
+      principle_title: 'Setiap anak diberi kesempatan untuk bertumbuh',
+      principle_desc: 'TURI TUKAN berfungsi sebagai alat bantu pembiasaan dan refleksi, bukan untuk memberi cap baik atau buruk kepada peserta didik. Data pribadi diminimalkan, laporan tidak ditampilkan ke publik, dan foto bersifat sukarela.',
+      principle_cta: 'Mulai Sekarang',
+      student_greeting_prefix: 'Halo',
+      student_today_label: 'Tema Kebaikan Hari Ini',
+      student_cta_report: 'Ayo Berbuat Baik',
+      student_tree_title: 'Pohon Kebaikanku',
+      student_tree_helper: 'Daun tumbuh dari setiap laporan kebaikan yang telah disetujui guru.',
+      student_form_title: 'Laporkan Kebaikan',
+      student_action_label: 'Apa kebaikan yang kamu lakukan?',
+      student_action_placeholder: 'Contoh: Meminjamkan pensil kepada teman',
+      student_story_label: 'Ceritakan pengalamanmu',
+      student_story_placeholder: 'Hari ini saya membantu...',
+      student_photo_label: 'Tautan Foto Dokumentasi (Opsional, HTTPS)',
+      student_photo_note: 'Foto tidak wajib. Pastikan tidak memuat wajah atau data pribadi teman tanpa izin.',
+      student_btn_draft: 'Simpan Draf',
+      student_btn_submit: 'Kirim Laporan',
+      student_msg_submitted: 'Laporanmu sudah terkirim. Terima kasih sudah berbuat baik!',
+      student_msg_draft: 'Draf berhasil disimpan. Kamu masih bisa melengkapinya nanti.',
+      student_msg_empty_today: 'Belum sempat melapor? Tidak apa-apa. Besok ada kesempatan berbuat baik lagi.',
+      teacher_title: 'Dashboard Guru',
+      teacher_subtitle: 'Periksa laporan kelas binaan dan berikan catatan ramah yang membangun.',
+      teacher_btn_approve: 'Setujui Laporan',
+      teacher_btn_revision: 'Perlu Perbaikan',
+      teacher_note_label: 'Catatan Guru (wajib diisi jika perlu perbaikan)',
+      teacher_note_placeholder: 'Tuliskan apresiasi atau saran ramah untuk siswa...',
+      teacher_btn_export_csv: 'Unduh CSV/Excel',
+      teacher_btn_print_pdf: 'Cetak / PDF',
+      parent_title: 'Pendampingan Orang Tua',
+      parent_subtitle: 'Dampingi kebaikan ananda dan kirimkan pesan semangat dari rumah.',
+      parent_confirm_label: 'Saya mengonfirmasi kegiatan kebaikan ini',
+      parent_note_placeholder: 'Tuliskan pesan semangat untuk ananda...',
+      parent_btn_confirm: 'Simpan Konfirmasi & Semangat',
+      parent_helper_note: 'Konfirmasi orang tua bersifat pendampingan untuk mempererat kolaborasi rumah dan sekolah.',
+      admin_title: 'Dashboard Admin Sekolah',
+      admin_subtitle: 'Seluruh data tersimpan langsung di Google Sheets dan sinkron secara otomatis.',
+      admin_tab_overview: 'Monitoring & Rekap',
+      admin_tab_users: 'Akun & Koneksi User',
+      admin_tab_classes: 'Rombongan Belajar',
+      admin_tab_themes: 'Tema & Jadwal',
+      admin_tab_rewards: 'Lencana Apresiasi',
+      admin_tab_school: 'Identitas Sekolah',
+      admin_tab_texts: 'Teks Aplikasi',
+      admin_tab_sync: 'Sinkronisasi Firebase',
+      status_draft: 'Draf',
+      status_submitted: 'Menunggu Verifikasi',
+      status_revision: 'Perlu Perbaikan',
+      status_approved: 'Disetujui',
+      letterhead_knowing: 'Mengetahui,',
+      letterhead_sign_left: 'Kepala Sekolah',
+      letterhead_sign_right: 'Guru Kelas / Koordinator',
+    };
+
+    const FALLBACK_THEMES = [
+      { id: 'theme_senin_peduli', themeName: 'Aku Peduli Teman', weekday: 1, weekdayLabel: 'Senin', description: 'Hari ini, bantulah teman yang mengalami kesulitan belajar atau pinjamkan alat tulismu dengan ramah.', exampleActions: ['Menjelaskan tugas kepada teman','Meminjamkan pensil atau penghapus','Menemani teman yang sedang sendiri'], illustrationKey: 'friends', status: 'active' },
+      { id: 'theme_selasa_hormat', themeName: 'Aku Hormat kepada Guru', weekday: 2, weekdayLabel: 'Selasa', description: 'Tunjukkan rasa hormat dengan mengucapkan salam, menyapa hangat, dan berbicara sopan kepada guru.', exampleActions: ['Mengucapkan salam saat bertemu guru','Mendengarkan penjelasan dengan baik','Berbicara santun dan mengucapkan terima kasih'], illustrationKey: 'teacher', status: 'active' },
+      { id: 'theme_rabu_lingkungan', themeName: 'Aku Cinta Lingkungan', weekday: 3, weekdayLabel: 'Rabu', description: 'Rawat bumi kita mulai dari sekolah dengan menjaga kebersihan dan menyiram tanaman di sekitar kelas.', exampleActions: ['Memungut sampah dan membuang pada tempatnya','Menyiram tanaman sekolah','Mematikan keran air dan lampu setelah digunakan'], illustrationKey: 'nature', status: 'active' },
+      { id: 'theme_kamis_menolong', themeName: 'Aku Suka Menolong', weekday: 4, weekdayLabel: 'Kamis', description: 'Bantu teman atau guru merapikan kelas, membawa perlengkapan, dan bekerja sama saat piket.', exampleActions: ['Membantu merapikan meja dan kursi kelas','Membantu membawakan buku atau perlengkapan','Menjalankan piket kelas bersama'], illustrationKey: 'help', status: 'active' },
+      { id: 'theme_jumat_berbagi', themeName: 'Aku Senang Berbagi', weekday: 5, weekdayLabel: 'Jumat', description: 'Berbagi kebahagiaan dengan teman melalui makanan, ilmu, atau perhatian tulus kepada yang membutuhkan.', exampleActions: ['Berbagi bekal dengan teman','Meminjamkan buku bacaan','Menyisihkan sedikit uang jajan untuk kebaikan'], illustrationKey: 'share', status: 'active' },
+      { id: 'theme_sabtu_keluarga', themeName: 'Aku Sayang Keluarga', weekday: 6, weekdayLabel: 'Sabtu', description: 'Bantu orang tua di rumah, rapikan tempat tidur, dan ucapkan terima kasih kepada anggota keluarga.', exampleActions: ['Merapikan tempat tidur sendiri','Membantu membersihkan rumah atau meja makan','Menyapa dan mendoakan orang tua'], illustrationKey: 'family', status: 'conditional' },
+    ];
+
+    function esc(str) {
+      return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function t(key, fallback) {
+      const map = (state.ws && state.ws.uiTexts) || state.publicData.uiTexts || {};
+      if (map[key] !== undefined && map[key] !== '') return map[key];
+      if (fallback !== undefined && fallback !== '') return fallback;
+      return DEFAULT_TEXTS[key] || key;
+    }
+
+    function statusLabel(st) {
+      if (st === 'approved') return t('status_approved', 'Disetujui');
+      if (st === 'submitted') return t('status_submitted', 'Menunggu Verifikasi');
+      if (st === 'revision') return t('status_revision', 'Perlu Perbaikan');
+      return t('status_draft', 'Draf');
+    }
+
+    function formatIndoDate(dateStr, includeDay) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ''))) return String(dateStr || '');
+      const parts = dateStr.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const mName = INDO_MONTHS[parts[1] - 1] || '';
+      if (includeDay === false) return parts[2] + ' ' + mName + ' ' + parts[0];
+      return (INDO_DAYS[d.getDay()] || '') + ', ' + parts[2] + ' ' + mName + ' ' + parts[0];
+    }
+
+    function inferRole(username) {
+      const u = String(username || '').trim().toLowerCase();
+      if (u.indexOf('adm_') === 0) return 'admin';
+      if (u.indexOf('gr_') === 0) return 'guru';
+      if (u.indexOf('ot_') === 0) return 'orang_tua';
+      if (u.indexOf('sw_') === 0) return 'siswa';
+      return '';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window.__ttToastTimer);
+      window.__ttToastTimer = setTimeout(() => { el.style.display = 'none'; }, 4200);
+    }
+
+    function callGas(fnName, ...args) {
+      return new Promise((resolve, reject) => {
+        if (typeof google === 'undefined' || !google.script || !google.script.run) {
+          reject(new Error('Koneksi google.script.run tidak tersedia. Pastikan dibuka lewat URL Aplikasi Web Google Apps Script.'));
+          return;
+        }
+        google.script.run
+          .withSuccessHandler(resolve)
+          .withFailureHandler((err) => reject(new Error(err && err.message ? err.message : String(err))))
+          [fnName](...args);
+      });
+    }
+
+    // ========================================================================
+    // ICONS (Crisp inline Lucide-matched SVGs)
+    // ========================================================================
+    function icon(name, size, color) {
+      const s = size || 16;
+      const c = color || 'currentColor';
+      const paths = {
+        key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+        eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+        eyeOff: '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>',
+        arrowRight: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+        arrowLeft: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+        bookOpen: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+        checkCircle: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+        heartHandshake: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08v0c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/>',
+        users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+        shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>',
+        logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+        download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+        printer: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
+        plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+        home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+        sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+        send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+        calendar: '<rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
+        tree: '<path d="M12 22v-7"/><path d="M12 15a5 5 0 0 0 5-5c0-2.5-2-5-5-8-3 3-5 5.5-5 8a5 5 0 0 0 5 5Z"/>',
+        award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+        building: '<rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+        fileText: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>',
+        bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+        heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+        chart: '<line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/>',
+        layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+        type: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>',
+        refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+        copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+        trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+        edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+        search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+      };
+      return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true">${paths[name] || ''}</svg>`;
+    }
+
+    // Exact brand mark from ThemeIllustration.tsx
+    function renderMark(size) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none" style="flex-shrink:0;" aria-hidden="true">
+        <rect width="36" height="36" rx="9" fill="#146C43"/>
+        <path d="M18 26.5V15.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M18 16.5C14 16.5 11 13.8 11 10C14.8 10 17.5 12.6 18 16.5Z" fill="#B0DCC4"/>
+        <path d="M18 14.5C22 14.5 25 11.8 25 8C21.2 8 18.5 10.6 18 14.5Z" fill="#FFFFFF"/>
+        <path d="M14.5 26.5H21.5" stroke="#B0DCC4" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    // Exact 6 SVG theme illustrations from ThemeIllustration.tsx
+    function renderThemeIllustration(key, cls) {
+      const c = cls || 'theme-illus';
+      if (key === 'friends') {
+        return `<svg viewBox="0 0 280 150" class="${c}" aria-hidden="true">
+          <rect width="280" height="150" rx="12" fill="#EFF8F3"/>
+          <circle cx="230" cy="36" r="24" fill="#D6EDE0"/>
+          <path d="M24 128H256" stroke="#B0DCC4" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="110" cy="64" r="15" fill="#146C43"/>
+          <path d="M84 126C84 102 96 86 110 86C124 86 136 102 136 126" fill="#1B8553"/>
+          <circle cx="170" cy="68" r="14" fill="#0F5132"/>
+          <path d="M146 126C146 104 157 89 170 89C183 89 194 104 194 126" fill="#50A87A"/>
+          <rect x="121" y="96" width="38" height="24" rx="4" fill="#FFFFFF" stroke="#146C43" stroke-width="2"/>
+          <path d="M140 96V120" stroke="#146C43" stroke-width="1.8"/>
+          <path d="M140 44C135 37 126 39 126 47C126 54 140 62 140 62C140 62 154 54 154 47C154 39 145 37 140 44Z" fill="#D97706" opacity="0.9"/>
+        </svg>`;
+      }
+      if (key === 'teacher') {
+        return `<svg viewBox="0 0 280 150" class="${c}" aria-hidden="true">
+          <rect width="280" height="150" rx="12" fill="#EFF8F3"/>
+          <rect x="112" y="28" width="124" height="72" rx="8" fill="#FFFFFF" stroke="#B0DCC4" stroke-width="2"/>
+          <path d="M128 48H206" stroke="#146C43" stroke-width="3" stroke-linecap="round"/>
+          <path d="M128 62H188" stroke="#85C7A2" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M128 76H168" stroke="#B0DCC4" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="80" cy="54" r="16" fill="#0F5132"/>
+          <path d="M52 128C52 98 64 78 80 78C96 78 108 98 108 128" fill="#146C43"/>
+          <path d="M114 54L126 48M116 64L129 64" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M24 128H256" stroke="#B0DCC4" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (key === 'nature') {
+        return `<svg viewBox="0 0 280 150" class="${c}" aria-hidden="true">
+          <rect width="280" height="150" rx="12" fill="#EFF8F3"/>
+          <circle cx="218" cy="40" r="18" fill="#FDE68A"/>
+          <path d="M24 128H256" stroke="#B0DCC4" stroke-width="2" stroke-linecap="round"/>
+          <path d="M116 98H164L156 128H124L116 98Z" fill="#B45309" opacity="0.88"/>
+          <path d="M140 98V50" stroke="#0F5132" stroke-width="4" stroke-linecap="round"/>
+          <path d="M140 76C116 76 102 60 102 42C122 42 138 56 140 76Z" fill="#146C43"/>
+          <path d="M140 66C164 66 178 50 178 32C158 32 142 46 140 66Z" fill="#1B8553"/>
+          <path d="M140 50C132 34 134 22 140 16C146 22 148 34 140 50Z" fill="#50A87A"/>
+          <path d="M88 68C88 73 82 77 82 77C82 77 76 73 76 68C76 64.5 78.7 62 82 62C85.3 62 88 64.5 88 68Z" fill="#0284C7" opacity="0.7"/>
+          <path d="M98 84C98 87.5 94 90 94 90C94 90 90 87.5 90 84C90 81.5 91.8 80 94 80C96.2 80 98 81.5 98 84Z" fill="#0284C7" opacity="0.5"/>
+        </svg>`;
+      }
+      if (key === 'help') {
+        return `<svg viewBox="0 0 280 150" class="${c}" aria-hidden="true">
+          <rect width="280" height="150" rx="12" fill="#EFF8F3"/>
+          <path d="M24 128H256" stroke="#B0DCC4" stroke-width="2" stroke-linecap="round"/>
+          <rect x="78" y="96" width="124" height="16" rx="4" fill="#146C43"/>
+          <rect x="88" y="78" width="104" height="16" rx="4" fill="#1B8553"/>
+          <rect x="98" y="60" width="84" height="16" rx="4" fill="#50A87A"/>
+          <rect x="108" y="42" width="64" height="16" rx="4" fill="#D97706" opacity="0.9"/>
+          <path d="M52 108C60 98 70 98 78 106" stroke="#0F5132" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M228 108C220 98 210 98 202 106" stroke="#0F5132" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="140" cy="28" r="5" fill="#146C43"/>
+        </svg>`;
+      }
+      if (key === 'share') {
+        return `<svg viewBox="0 0 280 150" class="${c}" aria-hidden="true">
+          <rect width="280" height="150" rx="12" fill="#EFF8F3"/>
+          <path d="M24 128H256" stroke="#B0DCC4" stroke-width="2" stroke-linecap="round"/>
+          <path d="M90 88H190L178 126H102L90 88Z" fill="#FFFFFF" stroke="#146C43" stroke-width="2.5"/>
+          <circle cx="122" cy="78" r="15" fill="#D97706"/>
+          <circle cx="152" cy="74" r="16" fill="#1B8553"/>
+          <circle cx="140" cy="56" r="11" fill="#E11D48" opacity="0.82"/>
+          <path d="M140 44C144 38 152 38 152 44" stroke="#0F5132" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M72 62L92 70M208 62L188 70" stroke="#85C7A2" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 280 150" class="${c}" aria-hidden="true">
+        <rect width="280" height="150" rx="12" fill="#EFF8F3"/>
+        <path d="M24 128H256" stroke="#B0DCC4" stroke-width="2" stroke-linecap="round"/>
+        <path d="M84 68L140 28L196 68" stroke="#0F5132" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <rect x="98" y="68" width="84" height="58" rx="4" fill="#FFFFFF" stroke="#146C43" stroke-width="2.2"/>
+        <rect x="128" y="92" width="24" height="34" rx="3" fill="#B0DCC4"/>
+        <path d="M140 66C136 60 128 62 128 68C128 74 140 81 140 81C140 81 152 74 152 68C152 62 144 60 140 66Z" fill="#D97706" opacity="0.92"/>
+        <circle cx="64" cy="96" r="14" fill="#50A87A"/>
+        <path d="M64 110V128" stroke="#0F5132" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="216" cy="96" r="14" fill="#1B8553"/>
+        <path d="M216 110V128" stroke="#0F5132" stroke-width="3" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    // Exact KindnessTree stage calculation & SVG from KindnessTree.tsx + validation.ts
+    function getTreeStage(approvedCount) {
+      if (approvedCount === 0) {
+        return { stage: 0, title: 'Bibit Kebaikan', description: 'Setiap kebaikan kecil akan menumbuhkan daun pertamamu.', nextMilestone: 1, nextTitle: 'Tunas Muda' };
+      }
+      if (approvedCount <= 4) {
+        return { stage: 1, title: 'Tunas Muda', description: 'Langkah awal yang indah! Terus sirami pohonmu dengan kebaikan.', nextMilestone: 5, nextTitle: 'Pohon Rimbun' };
+      }
+      if (approvedCount <= 9) {
+        return { stage: 2, title: 'Pohon Rimbun', description: 'Daun kebaikanmu makin rimbun dan menyejukkan sekitar.', nextMilestone: 10, nextTitle: 'Pohon Berbunga' };
+      }
+      if (approvedCount <= 14) {
+        return { stage: 3, title: 'Pohon Berbunga', description: 'Kebaikanmu mulai mekar menjadi bunga yang menginspirasi.', nextMilestone: 15, nextTitle: 'Pohon Berbuah' };
+      }
+      return { stage: 4, title: 'Pohon Berbuah', description: 'Luar biasa! Kebiasaan baikmu sudah berbuah manis setiap hari.', nextMilestone: null, nextTitle: null };
+    }
+
+    function renderKindnessTree(approvedCount, compact) {
+      const count = Math.max(0, Number(approvedCount || 0));
+      const info = getTreeStage(count);
+      const leafPositions = [
+        [160,112,-18,1.0],[128,130,-48,0.95],[192,128,42,0.95],[112,102,-35,0.9],[208,102,30,0.9],
+        [140,86,-22,0.95],[180,86,22,0.95],[160,66,0,1.05],[96,124,-60,0.85],[224,122,58,0.85],
+        [122,74,-38,0.85],[198,74,38,0.85],[148,116,-10,0.88],[174,114,14,0.88],[160,48,0,0.88]
+      ];
+      const blossoms = [[120,92],[198,90],[152,72],[176,118]];
+      const fruits = [[132,112],[188,108],[160,92]];
+      const pct = info.nextMilestone ? Math.min(100, Math.round((count / info.nextMilestone) * 100)) : 100;
+
+      let treeInner = '';
+      if (info.stage === 0) {
+        treeInner = `<g>
+          <ellipse cx="160" cy="202" rx="12" ry="7" fill="#7C4A27"/>
+          <path d="M160 198V180" stroke="#146C43" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M160 182C151 178 148 171 151 166C157 167 161 174 160 182Z" fill="#50A87A"/>
+        </g>`;
+      } else {
+        let branches = '';
+        if (info.stage >= 2) {
+          branches += `<path d="M156 158L118 124" stroke="#7C5233" stroke-width="6" stroke-linecap="round"/>
+            <path d="M164 156L202 122" stroke="#7C5233" stroke-width="6" stroke-linecap="round"/>`;
+        }
+        if (info.stage >= 3) {
+          branches += `<path d="M156 138L130 92" stroke="#7C5233" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M164 138L192 90" stroke="#7C5233" stroke-width="4.5" stroke-linecap="round"/>`;
+        }
+        const canopy = info.stage >= 2 ? `<g opacity="0.28">
+          <circle cx="160" cy="100" r="56" fill="#1B8553"/>
+          <circle cx="118" cy="118" r="38" fill="#146C43"/>
+          <circle cx="202" cy="116" r="38" fill="#146C43"/>
+        </g>` : '';
+        const leaves = leafPositions.slice(0, Math.min(count, leafPositions.length)).map((l, idx) => {
+          const fill = idx % 3 === 0 ? '#146C43' : idx % 3 === 1 ? '#1B8553' : '#2FA16A';
+          return `<g transform="translate(${l[0]} ${l[1]}) rotate(${l[2]}) scale(${l[3]})" class="leaf-pop">
+            <path d="M0 -18C11 -12 15 0 0 18C-15 0 -11 -12 0 -18Z" fill="${fill}"/>
+            <path d="M0 -12V13" stroke="#B0DCC4" stroke-width="1.2" opacity="0.7"/>
+          </g>`;
+        }).join('');
+        const blossomSvg = info.stage >= 3 ? blossoms.map((b) =>
+          `<g transform="translate(${b[0]} ${b[1]})"><circle cx="0" cy="-5" r="4" fill="#FFFFFF"/><circle cx="5" cy="0" r="4" fill="#FFFFFF"/><circle cx="0" cy="5" r="4" fill="#FFFFFF"/><circle cx="-5" cy="0" r="4" fill="#FFFFFF"/><circle cx="0" cy="0" r="3" fill="#F59E0B"/></g>`
+        ).join('') : '';
+        const fruitSvg = info.stage >= 4 ? fruits.map((f) =>
+          `<g transform="translate(${f[0]} ${f[1]})"><circle cx="0" cy="0" r="6.5" fill="#D97706"/><circle cx="-2" cy="-2" r="2" fill="#FDE68A" opacity="0.8"/></g>`
+        ).join('') : '';
+        treeInner = `<g>
+          <path d="M150 206C152 182 152 156 154 134L166 134C168 156 168 182 170 206Z" fill="#7C5233"/>
+          ${branches}${canopy}${leaves}${blossomSvg}${fruitSvg}
+        </g>`;
+      }
+
+      const svg = `<svg viewBox="0 0 320 230" style="width:100%;height:100%;" role="img" aria-label="Pohon Kebaikan dengan ${count} daun">
+        <ellipse cx="160" cy="212" rx="115" ry="18" fill="#D6EDE0"/>
+        <path d="M52 210H268" stroke="#B0DCC4" stroke-width="2" stroke-linecap="round"/>
+        <g class="tree-sway">${treeInner}</g>
+      </svg>`;
+
+      if (compact) {
+        return `<div class="tree-compact-row">
+          <div class="tree-compact-box">${svg}</div>
+          <div>
+            <div class="small muted">Pohon Kebaikanku</div>
+            <div style="font-family:var(--font-display);font-size:18px;font-weight:700;" class="tabular">${count} Daun Kebaikan</div>
+            <div class="small" style="color:var(--forest-600);font-weight:500;">Tahap: ${esc(info.title)}</div>
+          </div>
+        </div>`;
+      }
+
+      return `<div style="display:flex;flex-direction:column;align-items:center;width:100%;">
+        <div class="tree-stage-box">${svg}</div>
+        <div style="width:100%;max-width:340px;margin-top:18px;" class="text-center">
+          <h3 style="font-size:20px;font-weight:700;color:var(--ink);">${esc(info.title)}</h3>
+          <p class="text-sm muted" style="margin:6px 0 0;">${esc(info.description)}</p>
+          <div class="mt-16">
+            <div class="row-between small muted tabular" style="margin-bottom:6px;gap:6px;">
+              <span>${count} daun terkumpul</span>
+              <span>${info.nextMilestone ? 'Menuju ' + esc(info.nextTitle) + ' (' + info.nextMilestone + ' daun)' : 'Tahap tertinggi tercapai'}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    // Export CSV & Letterhead Print helpers
+    function exportCsv(reports, prefix) {
+      const headers = ['Tanggal','Nama Siswa','Kelas','Tema','Ringkasan','Cerita','Status','Catatan Guru','Verifikator','Konfirmasi Ortu','Catatan Ortu'];
+      const escCsv = (v) => '"' + String(v || '').replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"';
+      const rows = (reports || []).map((r) => [
+        r.activityDate, r.studentName, r.className, r.themeName, r.actionSummary, r.story,
+        statusLabel(r.status), r.latestTeacherNote, r.verifiedByName,
+        r.parentConfirmed ? 'Terkonfirmasi' : 'Belum dikonfirmasi', r.parentNote,
+      ]);
+      const csv = '\uFEFF' + [headers, ...rows].map((row) => row.map(escCsv).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = (prefix || 'rekap_turi_tukan') + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function renderLetterhead(settings, title) {
+      const s = settings || {};
+      const addr = [s.address, s.city, s.province, s.postal_code].filter(Boolean).join(', ');
+      const contact = [s.npsn ? 'NPSN: ' + s.npsn : '', s.school_phone ? 'Telp. ' + s.school_phone : '', s.school_email].filter(Boolean).join(' · ');
+      return `<div class="print-only" style="margin-bottom:20px;border-bottom:2px solid #14201B;padding-bottom:12px;">
+        <div class="text-center">
+          <div class="small muted">${esc(s.school_level || 'SD Negeri')} · Program ${esc(t('app_title', 'TURI TUKAN'))}</div>
+          <div style="font-size:20px;font-weight:700;font-family:var(--font-display);">${esc(s.school_name || 'SDN Harapan Nusantara')}</div>
+          ${addr ? `<div class="small muted">${esc(addr)}</div>` : ''}
+          ${contact ? `<div class="small muted">${esc(contact)}</div>` : ''}
+          ${title ? `<div style="margin-top:8px;font-weight:700;font-size:15px;">${esc(title)}</div>` : ''}
+        </div>
+      </div>`;
+    }
+
+    function renderSignature(settings, teacherName) {
+      const s = settings || {};
+      return `<div class="print-only" style="margin-top:36px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;font-size:12px;">
+          <div>
+            <div>${esc(t('letterhead_knowing', 'Mengetahui,'))}</div>
+            <div style="font-weight:600;">${esc(t('letterhead_sign_left', 'Kepala Sekolah'))}</div>
+            <div style="height:56px;"></div>
+            <div style="font-weight:700;text-decoration:underline;">${esc(s.principal_name || '.........................')}</div>
+            ${s.principal_nip ? `<div>NIP. ${esc(s.principal_nip)}</div>` : ''}
+          </div>
+          <div style="text-align:right;">
+            <div>${esc(s.city || '................')},</div>
+            <div style="font-weight:600;">${esc(t('letterhead_sign_right', 'Guru Kelas / Koordinator'))}</div>
+            <div style="height:56px;"></div>
+            <div style="font-weight:700;text-decoration:underline;">${esc(teacherName || s.coordinator_name || '.........................')}</div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function renderThemeBarChart(reports, themes) {
+      const counts = {};
+      (themes || []).forEach((th) => { if (th.status !== 'archived') counts[th.themeName] = 0; });
+      (reports || []).forEach((r) => {
+        if (r.status === 'draft') return;
+        counts[r.themeName] = (counts[r.themeName] || 0) + 1;
+      });
+      const entries = Object.keys(counts).map((name) => ({ name, count: counts[name] }));
+      const maxVal = Math.max(1, ...entries.map((e) => e.count));
+      if (!entries.length) return `<p class="small muted">Belum ada data laporan untuk ditampilkan.</p>`;
+      return `<div class="bar-chart">
+        ${entries.map((e, idx) => {
+          const pct = Math.round((e.count / maxVal) * 100);
+          return `<div class="bar-row">
+            <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:500;" title="${esc(e.name)}">${esc(e.name)}</div>
+            <div class="bar-track"><div class="bar-fill ${idx % 2 ? 'alt' : ''}" style="width:${pct}%;"></div></div>
+            <div class="small muted tabular" style="text-align:right;font-weight:600;">${e.count}</div>
+          </div>`;
+        }).join('')}
+      </div>`;
+    }
+
+    function calculateSchoolCompleteness(s) {
+      const keys = ['school_name','npsn','school_level','address','city','province','postal_code','school_phone','school_email','principal_name','principal_nip','coordinator_name','motto','academic_year','semester','period_start','period_end'];
+      let filled = 0;
+      keys.forEach((k) => { if (s && String(s[k] || '').trim() !== '') filled++; });
+      return { filled, total: keys.length, percent: Math.round((filled / keys.length) * 100) };
+    }
+
+    // ========================================================================
+    // INITIAL LOAD & AUTH
+    // ========================================================================
+    async function boot() {
+      render();
+      try {
+        const pub = await callGas('getPublicBootstrap');
+        if (pub && typeof pub === 'object') {
+          state.publicData = {
+            uiTexts: pub.uiTexts || {},
+            settings: pub.settings || {},
+            themes: Array.isArray(pub.themes) ? pub.themes : [],
+          };
+        }
+        if (state.token) {
+          try {
+            state.ws = await callGas('getWorkspace', state.token);
+            initRoleState();
+          } catch (e) {
+            state.token = '';
+            safeSetToken('');
+          }
+        }
+      } catch (e) {
+        state.error = 'Catatan: ' + e.message;
+      } finally {
+        state.loading = false;
+        render();
+      }
+    }
+
+    function initRoleState() {
+      if (!state.ws) return;
+      const r = state.ws.user.role;
+      state.viewRole = r;
+      state.previewUserUid = '';
+      state.tab = 'ringkasan';
+      state.studentTab = 'beranda';
+      state.teacherTab = 'ringkasan';
+      state.parentTab = 'beranda';
+    }
+
+    function handleLogin(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const userEl = document.getElementById('login-user');
+      const passEl = document.getElementById('login-pass');
+      const username = (userEl ? userEl.value : '')
+        .replace(/[\u200B-\u200D\uFEFF]/g, '')
+        .replace(/\u00A0/g, ' ')
+        .trim()
+        .replace(/^'+/, '')
+        .trim()
+        .toLowerCase();
+      const password = (passEl ? passEl.value : '')
+        .replace(/[\u200B-\u200D\uFEFF]/g, '')
+        .replace(/\u00A0/g, ' ')
+        .trim();
+      if (!username || !password) {
+        state.error = 'Masukkan username dan password.';
+        render();
+        return false;
+      }
+      state.lastLoginUser = username;
+      state.busy = true; state.error = ''; render();
+      callGas('loginUser', username, password)
+        .then(function (res) {
+          if (!res || !res.token || !res.workspace || !res.user) {
+            throw new Error('Respons server kosong. Pastikan Code.gs sudah diperbarui dan Deploy ulang sebagai Versi baru.');
+          }
+          state.token = res.token;
+          safeSetToken(res.token);
+          state.ws = res.workspace;
+          state.lastLoginUser = '';
+          state.showPassword = false;
+          initRoleState();
+          showToast('Selamat datang, ' + res.user.fullName + '!');
+        })
+        .catch(function (err) {
+          state.error = (err && err.message) ? err.message : 'Gagal login. Silakan coba kembali.';
+        })
+        .finally(function () {
+          state.busy = false;
+          render();
+        });
+      return false;
+    }
+
+    function updateDetectedRoleBadge(val) {
+      state.lastLoginUser = val;
+      const badge = document.getElementById('login-role-badge');
+      if (!badge) return;
+      const role = inferRole(val);
+      badge.textContent = role ? 'Peran: ' + ROLE_LABELS[role] : '';
+    }
+
+    function toggleLoginPassword() {
+      const userEl = document.getElementById('login-user');
+      const passEl = document.getElementById('login-pass');
+      if (userEl) state.lastLoginUser = userEl.value;
+      const savedPass = passEl ? passEl.value : '';
+      state.showPassword = !state.showPassword;
+      render();
+      const nextPass = document.getElementById('login-pass');
+      if (nextPass) nextPass.value = savedPass;
+    }
+
+    async function handleLogout() {
+      try { await callGas('logoutUser', state.token); } catch (e) {}
+      state.token = '';
+      state.ws = null;
+      safeSetToken('');
+      state.error = '';
+      state.editingUser = null;
+      state.editingClass = null;
+      state.editingTheme = null;
+      state.editingReward = null;
+      render();
+    }
+
+    // Admin role preview switcher helper (mirrors App.tsx)
+    function setAdminPreviewRole(role) {
+      state.viewRole = role;
+      const candidates = (state.ws.adminUsers || []).filter((u) => u.role === role);
+      state.previewUserUid = role === 'admin' ? '' : ((candidates[0] && candidates[0].uid) || '');
+      state.teacherFilterClass = 'all';
+      state.parentChildUid = '';
+      render();
+    }
+
+    function getActiveUser() {
+      const actual = state.ws.user;
+      if (actual.role !== 'admin' || state.viewRole === 'admin') return actual;
+      const found = (state.ws.adminUsers || []).find((u) => u.uid === state.previewUserUid);
+      return found || actual;
+    }
+
+    function getTodayTheme() {
+      const themes = (state.ws ? state.ws.themes : state.publicData.themes) || FALLBACK_THEMES;
+      const settings = (state.ws ? state.ws.settings : state.publicData.settings) || {};
+      const active = themes.filter((th) => {
+        if (th.status === 'archived') return false;
+        if (th.weekday === 6 && String(settings.saturday_active) === 'false') return false;
+        return true;
+      });
+      const day = new Date().getDay();
+      const wd = day === 0 ? 1 : day;
+      return active.find((th) => th.weekday === wd) || active[0] || themes[0] || FALLBACK_THEMES[0];
+    }
+
+    // ========================================================================
+    // RENDER: LANDING / LOGIN (exact mirror of WelcomeScreen.tsx)
+    // ========================================================================
+    function renderLanding() {
+      const themes = (state.publicData.themes && state.publicData.themes.length) ? state.publicData.themes : FALLBACK_THEMES;
+      const detected = inferRole(state.lastLoginUser);
+      return `
+      <header class="topbar">
+        <div class="container topbar-inner">
+          <a href="#beranda" class="brand">${renderMark(28)} ${esc(t('app_title', 'TURI TUKAN'))}</a>
+          <nav class="nav-links">
+            <a href="#tema-harian">${esc(t('nav_themes', 'Tema Harian'))}</a>
+            <a href="#alur-peran">${esc(t('nav_roles', 'Peran Pengguna'))}</a>
+            <a href="#prinsip">${esc(t('nav_principles', 'Prinsip Aman'))}</a>
+          </nav>
+          <a href="#masuk-akun" class="btn btn-primary">${esc(t('nav_login_btn', 'Masuk'))}</a>
+        </div>
+      </header>
+      <main id="beranda">
+        <section id="masuk-akun" class="container">
+          <div class="hero-grid">
+            <div>
+              <p class="kicker" style="font-size:13px;margin-bottom:10px;">${esc(t('app_tagline_badge'))}</p>
+              <h1 class="hero-h1">${esc(t('hero_heading'))}</h1>
+              <p class="muted" style="font-size:16px;line-height:1.6;margin:16px 0 0;max-width:52ch;">${esc(t('hero_desc'))}</p>
+              <div class="card-lg mt-24" style="max-width:420px;padding:24px;">
+                ${renderKindnessTree(8, false)}
+                <p class="small muted text-center" style="margin:12px 0 0;">${esc(t('hero_tree_caption'))}</p>
+              </div>
+            </div>
+            <div class="hero-login-col">
+              <div class="card-lg" style="max-width:440px;margin-left:auto;">
+                <div class="kicker" style="margin-bottom:4px;">${icon('key', 15, '#146C43')} ${esc(t('login_kicker'))}</div>
+                <h2 style="font-size:21px;font-weight:700;color:var(--ink);">${esc(t('login_title'))}</h2>
+                <p class="small muted" style="margin:4px 0 0;line-height:1.5;">${esc(t('login_subtitle'))}</p>
+                ${state.error ? `<div class="alert alert-error mt-16">${esc(state.error)}</div>` : ''}
+                <form onsubmit="return handleLogin(event)" class="stack mt-20">
+                  <div>
+                    <div class="row-between" style="margin-bottom:5px;">
+                      <label for="login-user" style="margin:0;">${esc(t('login_username_label', 'Username'))}</label>
+                      <span id="login-role-badge" class="small" style="color:var(--forest-600);font-weight:600;">${detected ? 'Peran: ' + ROLE_LABELS[detected] : ''}</span>
+                    </div>
+                    <input id="login-user" type="text" value="${esc(state.lastLoginUser)}" oninput="updateDetectedRoleBadge(this.value)" placeholder="${esc(t('login_username_placeholder'))}" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" />
+                  </div>
+                  <div>
+                    <label for="login-pass">${esc(t('login_password_label', 'Password'))}</label>
+                    <div class="input-wrap">
+                      <input id="login-pass" type="${state.showPassword ? 'text' : 'password'}" placeholder="${esc(t('login_password_placeholder'))}" required autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" />
+                      <button type="button" class="input-eye-btn" onclick="toggleLoginPassword()" aria-label="${state.showPassword ? 'Sembunyikan password' : 'Lihat password'}">
+                        ${icon(state.showPassword ? 'eyeOff' : 'eye', 17)}
+                      </button>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block" ${state.busy ? 'disabled' : ''}>
+                    ${state.busy ? 'Memeriksa akun...' : esc(t('login_submit_btn', 'Masuk Sekarang'))}
+                    ${state.busy ? '' : icon('arrowRight', 16)}
+                  </button>
+                </form>
+                <div class="divider"></div>
+                <div class="small muted">
+                  <div style="font-weight:600;color:var(--ink);margin-bottom:8px;">${esc(t('login_hint_title'))}</div>
+                  <div class="stack-sm" style="gap:6px;">
+                    <div class="row-between"><span>${esc(t('login_hint_admin'))}</span><span class="mono" style="color:var(--ink);">adm_admin / adm_123</span></div>
+                    <div class="row-between"><span>${esc(t('login_hint_guru'))}</span><span class="mono" style="color:var(--ink);">gr_rahma / gr_123</span></div>
+                    <div class="row-between"><span>${esc(t('login_hint_ortu'))}</span><span class="mono" style="color:var(--ink);">ot_siti / ot_123</span></div>
+                    <div class="row-between"><span>${esc(t('login_hint_siswa'))}</span><span class="mono" style="color:var(--ink);">sw_aisyah / sw_123</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tema-harian" class="section-white">
+          <div class="container">
+            <div style="max-width:640px;margin-bottom:36px;">
+              <h2 class="section-h2">${esc(t('themes_section_title'))}</h2>
+              <p class="text-sm muted" style="margin:8px 0 0;line-height:1.6;">${esc(t('themes_section_desc'))}</p>
+            </div>
+            <div class="grid-3">
+              ${themes.map((th) => `<article class="card-soft">
+                ${renderThemeIllustration(th.illustrationKey || 'friends', 'theme-illus')}
+                <div class="kicker" style="font-weight:500;">${esc(th.weekdayLabel)}${th.status === 'conditional' ? ' · Kondisional' : ''}</div>
+                <h3 class="card-h3">${esc(th.themeName)}</h3>
+                <p class="text-sm muted" style="margin:8px 0 0;line-height:1.55;">${esc(th.description)}</p>
+              </article>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section id="alur-peran" class="container section-pad">
+          <div style="max-width:640px;margin-bottom:36px;">
+            <h2 class="section-h2">${esc(t('roles_section_title'))}</h2>
+            <p class="text-sm muted" style="margin:8px 0 0;line-height:1.6;">${esc(t('roles_section_desc'))}</p>
+          </div>
+          <div class="grid-4-wide">
+            <div class="card" style="padding:24px;">
+              <div style="margin-bottom:12px;">${icon('bookOpen', 22, '#146C43')}</div>
+              <h3 class="card-h3" style="font-size:16px;">${esc(t('role_siswa_title'))}</h3>
+              <p class="text-sm muted" style="margin:8px 0 0;">${esc(t('role_siswa_desc'))}</p>
+            </div>
+            <div class="card" style="padding:24px;">
+              <div style="margin-bottom:12px;">${icon('checkCircle', 22, '#146C43')}</div>
+              <h3 class="card-h3" style="font-size:16px;">${esc(t('role_guru_title'))}</h3>
+              <p class="text-sm muted" style="margin:8px 0 0;">${esc(t('role_guru_desc'))}</p>
+            </div>
+            <div class="card" style="padding:24px;">
+              <div style="margin-bottom:12px;">${icon('heartHandshake', 22, '#146C43')}</div>
+              <h3 class="card-h3" style="font-size:16px;">${esc(t('role_ortu_title'))}</h3>
+              <p class="text-sm muted" style="margin:8px 0 0;">${esc(t('role_ortu_desc'))}</p>
+            </div>
+            <div class="card" style="padding:24px;">
+              <div style="margin-bottom:12px;">${icon('users', 22, '#146C43')}</div>
+              <h3 class="card-h3" style="font-size:16px;">${esc(t('role_admin_title'))}</h3>
+              <p class="text-sm muted" style="margin:8px 0 0;">${esc(t('role_admin_desc'))}</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="prinsip" class="container" style="padding-bottom:72px;">
+          <div class="banner-dark">
+            <div>
+              <div style="display:inline-flex;align-items:center;gap:6px;color:#B0DCC4;font-size:12px;font-weight:500;margin-bottom:8px;">
+                ${icon('shield', 16, '#B0DCC4')} ${esc(t('principle_kicker'))}
+              </div>
+              <h2 style="font-size:24px;font-weight:700;color:#FFFFFF;">${esc(t('principle_title'))}</h2>
+              <p style="font-size:14px;color:#E2F2E9;margin:10px 0 0;max-width:62ch;line-height:1.6;">${esc(t('principle_desc'))}</p>
+            </div>
+            <div>
+              <a href="#masuk-akun" class="btn btn-white">${esc(t('principle_cta', 'Mulai Sekarang'))}</a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <div class="container row-between small muted">
+          <span>${esc(t('footer_left'))}</span>
+          <span>${esc(t('footer_right'))}</span>
+        </div>
+      </footer>`;
+    }
+
+    // ========================================================================
+    // RENDER: STUDENT VIEW (mirrors StudentView.tsx)
+    // ========================================================================
+    async function submitStudentReport(mode) {
+      if (state.ws.user.role === 'admin') {
+        showToast('Mode pratinjau Admin — login sebagai akun Siswa untuk mengirim laporan.');
+        return;
+      }
+      const th = getTodayTheme();
+      const payload = {
+        activityDate: state.ws.today,
+        themeId: th ? th.id : '',
+        themeName: th ? th.themeName : '',
+        actionSummary: document.getElementById('sw-action').value,
+        story: document.getElementById('sw-story').value,
+        photoUrl: document.getElementById('sw-photo').value,
+        mode: mode,
+      };
+      state.busy = true; render();
+      try {
+        state.ws = await callGas('saveOrSubmitReport', state.token, payload);
+        showToast(mode === 'submitted' ? t('student_msg_submitted') : t('student_msg_draft'));
+      } catch (e) {
+        showToast(e.message);
+      } finally {
+        state.busy = false; render();
+      }
+    }
+
+    function changeCalMonth(delta) {
+      let m = state.calMonth + delta;
+      let y = state.calYear;
+      if (m < 0) { m = 11; y--; }
+      if (m > 11) { m = 0; y++; }
+      state.calMonth = m;
+      state.calYear = y;
+      render();
+    }
+
+    function renderStudentCalendar(reports) {
+      const y = state.calYear;
+      const m = state.calMonth;
+      const firstDay = new Date(y, m, 1).getDay(); // 0=Min
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const byDate = {};
+      reports.forEach((r) => { byDate[r.activityDate] = r; });
+      const heads = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map((d) => `<div class="cal-head">${d}</div>`).join('');
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) cells += `<div class="cal-cell empty"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        const rep = byDate[ds];
+        const cls = 'cal-cell' + (rep ? ' ' + rep.status : '') + (ds === state.ws.today ? ' today' : '');
+        const label = rep ? (rep.status === 'approved' ? '✓' : rep.status === 'submitted' ? '•' : rep.status === 'revision' ? '!' : 'D') : '';
+        cells += `<div class="${cls}" title="${rep ? esc(rep.themeName + ' — ' + statusLabel(rep.status)) : ''}">
+          <span style="font-weight:600;">${d}</span>
+          <span style="font-weight:700;text-align:right;">${label}</span>
+        </div>`;
+      }
+      return `<div class="card">
+        <div class="row-between mb-12">
+          <button class="btn btn-sm" onclick="changeCalMonth(-1)">${icon('arrowLeft', 14)} Seb</button>
+          <strong style="font-family:var(--font-display);">${INDO_MONTHS[m]} ${y}</strong>
+          <button class="btn btn-sm" onclick="changeCalMonth(1)">Ber ${icon('arrowRight', 14)}</button>
+        </div>
+        <div class="cal-grid">${heads}${cells}</div>
+        <div class="row mt-12 small muted">
+          <span style="color:#0F5132;">✓ Disetujui</span>
+          <span style="color:#92400E;">• Menunggu</span>
+          <span style="color:#991B1B;">! Perbaikan</span>
+        </div>
+      </div>`;
+    }
+
+    function renderStudentView(u) {
+      const th = getTodayTheme();
+      const allReports = state.ws.reports || [];
+      const reports = state.ws.user.role === 'admin' ? allReports.filter((r) => r.studentUid === u.uid) : allReports;
+      const todayReport = reports.find((r) => r.activityDate === state.ws.today);
+      const approvedCount = reports.filter((r) => r.status === 'approved').length;
+      const earned = (state.ws.studentRewards || []).filter((sr) => sr.studentUid === u.uid);
+      const notifs = state.ws.notifications || [];
+      const canEdit = !todayReport || todayReport.status === 'draft' || todayReport.status === 'revision';
+
+      return `<div class="container-narrow" style="padding-top:24px;padding-bottom:64px;">
+        <div class="page-head">
+          <div>
+            <p class="kicker">Kelas ${esc(u.className || '-')} · ${esc(formatIndoDate(state.ws.today))}</p>
+            <h1 class="page-h1">${esc(t('student_greeting_prefix', 'Halo'))}, ${esc(u.fullName)}!</h1>
+          </div>
+          <div class="tabs">
+            ${[
+              ['beranda', 'home', 'Beranda'],
+              ['tantangan', 'sparkles', 'Tantangan'],
+              ['lapor', 'send', 'Lapor'],
+              ['riwayat', 'calendar', 'Riwayat'],
+              ['pohon', 'tree', 'Pohon'],
+            ].map((it) => `<button class="tab-btn ${state.studentTab === it[0] ? 'active' : ''}" onclick="state.studentTab='${it[0]}';render()">${icon(it[1], 14)} ${it[2]}</button>`).join('')}
+          </div>
+        </div>
+
+        ${state.studentTab === 'beranda' ? `
+          <div class="grid-2" style="align-items:start;">
+            <div class="card-lg" style="padding:24px;">
+              <p class="kicker">${esc(t('student_today_label'))}</p>
+              <div style="margin:10px 0 14px;">${renderThemeIllustration(th.illustrationKey || 'friends', 'theme-illus')}</div>
+              <h2 style="font-size:20px;font-weight:700;">${esc(th.themeName)}</h2>
+              <p class="text-sm muted" style="margin:6px 0 16px;">${esc(th.description)}</p>
+              <div class="row">
+                <button class="btn btn-primary" onclick="state.studentTab='lapor';render()">${esc(t('student_cta_report', 'Ayo Berbuat Baik'))} ${icon('arrowRight', 15)}</button>
+                <button class="btn" onclick="state.studentTab='tantangan';render()">Lihat Contoh</button>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="card">${renderKindnessTree(approvedCount, true)}</div>
+              <div class="card">
+                <div class="row-between mb-8">
+                  <strong style="font-family:var(--font-display);font-size:15px;">Status Laporan Hari Ini</strong>
+                  ${todayReport ? `<span class="status-${todayReport.status}">${esc(statusLabel(todayReport.status))}</span>` : '<span class="small muted">Belum melapor</span>'}
+                </div>
+                <p class="text-sm muted" style="margin:0;">
+                  ${todayReport ? (todayReport.latestTeacherNote ? 'Catatan Guru: "' + esc(todayReport.latestTeacherNote) + '"' : esc(todayReport.actionSummary || todayReport.story)) : esc(t('student_msg_empty_today'))}
+                </p>
+              </div>
+              ${notifs.length ? `<div class="card">
+                <div class="kicker" style="margin-bottom:8px;">${icon('bell', 14, '#146C43')} Notifikasi Terbaru</div>
+                <div class="stack-sm">
+                  ${notifs.slice(0, 3).map((n) => `<div style="padding-bottom:8px;border-bottom:1px solid var(--border);">
+                    <div class="small" style="font-weight:600;">${esc(n.title)}</div>
+                    <div class="small muted">${esc(n.message)}</div>
+                  </div>`).join('')}
+                </div>
+              </div>` : ''}
+            </div>
+          </div>
+        ` : ''}
+
+        ${state.studentTab === 'tantangan' ? `
+          <div class="card-lg" style="max-width:680px;margin:0 auto;">
+            <p class="kicker">${esc(th.weekdayLabel)} · Tantangan Kebaikan</p>
+            <h2 style="font-size:24px;font-weight:700;margin-bottom:14px;">${esc(th.themeName)}</h2>
+            ${renderThemeIllustration(th.illustrationKey || 'friends', 'theme-illus')}
+            <p class="text-sm" style="margin:0 0 16px;line-height:1.6;">${esc(th.description)}</p>
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Contoh kegiatan kebaikan:</h3>
+            <ul class="text-sm muted" style="margin:0 0 20px;padding-left:20px;line-height:1.7;">
+              ${(th.exampleActions || []).map((x) => `<li>${esc(x)}</li>`).join('')}
+            </ul>
+            <button class="btn btn-primary" onclick="state.studentTab='lapor';render()">Saya Sudah Melakukan ${icon('arrowRight', 15)}</button>
+          </div>
+        ` : ''}
+
+        ${state.studentTab === 'lapor' ? `
+          <div class="card-lg" style="max-width:680px;margin:0 auto;">
+            <p class="kicker">Tema: ${esc(th.themeName)} · ${esc(formatIndoDate(state.ws.today))}</p>
+            <h2 style="font-size:22px;font-weight:700;margin-bottom:14px;">${esc(t('student_form_title'))}</h2>
+            ${todayReport && todayReport.latestTeacherNote ? `<div class="alert alert-success mb-16"><strong>Catatan Guru:</strong>&nbsp;${esc(todayReport.latestTeacherNote)}</div>` : ''}
+            <div class="stack">
+              <div>
+                <label>${esc(t('student_action_label'))}</label>
+                <input id="sw-action" ${canEdit ? '' : 'disabled'} value="${esc(todayReport ? todayReport.actionSummary : '')}" placeholder="${esc(t('student_action_placeholder'))}" />
+              </div>
+              <div>
+                <label>${esc(t('student_story_label'))}</label>
+                <textarea id="sw-story" ${canEdit ? '' : 'disabled'} placeholder="${esc(t('student_story_placeholder'))}">${esc(todayReport ? todayReport.story : '')}</textarea>
+              </div>
+              <div>
+                <label>${esc(t('student_photo_label'))}</label>
+                <input id="sw-photo" ${canEdit ? '' : 'disabled'} value="${esc(todayReport ? todayReport.photoUrl : '')}" placeholder="https://..." />
+                <div class="small muted mt-8">${esc(t('student_photo_note'))}</div>
+              </div>
+              ${canEdit ? `<div class="row">
+                <button class="btn" ${state.busy ? 'disabled' : ''} onclick="submitStudentReport('draft')">${esc(t('student_btn_draft'))}</button>
+                <button class="btn btn-primary" ${state.busy ? 'disabled' : ''} onclick="submitStudentReport('submitted')">${icon('send', 14)} ${esc(t('student_btn_submit'))}</button>
+              </div>` : `<div class="alert alert-success">Laporan hari ini berstatus <strong>${esc(statusLabel(todayReport.status))}</strong>.</div>`}
+            </div>
+          </div>
+        ` : ''}
+
+        ${state.studentTab === 'riwayat' ? `
+          <div class="row-between mb-16">
+            <h2 style="font-size:18px;font-weight:700;">Riwayat Kebaikanku</h2>
+            <div class="tabs">
+              <button class="tab-btn ${state.studentHistoryMode === 'daftar' ? 'active' : ''}" onclick="state.studentHistoryMode='daftar';render()">Daftar</button>
+              <button class="tab-btn ${state.studentHistoryMode === 'kalender' ? 'active' : ''}" onclick="state.studentHistoryMode='kalender';render()">Kalender</button>
+            </div>
+          </div>
+          ${state.studentHistoryMode === 'kalender' ? renderStudentCalendar(reports) : `
+            <div class="table-wrap"><table>
+              <thead><tr><th>Tanggal</th><th>Tema</th><th>Cerita</th><th>Status</th><th>Catatan</th></tr></thead>
+              <tbody>
+                ${reports.map((r) => `<tr>
+                  <td class="mono small" style="white-space:nowrap;">${esc(r.activityDate)}</td>
+                  <td><strong>${esc(r.themeName)}</strong><div class="small muted">${esc(r.actionSummary)}</div></td>
+                  <td class="small">${esc(r.story)}</td>
+                  <td><span class="status-${r.status}">${esc(statusLabel(r.status))}</span></td>
+                  <td class="small muted">${r.latestTeacherNote ? 'Guru: ' + esc(r.latestTeacherNote) : '-'}${r.parentNote ? '<br>Ortu: ' + esc(r.parentNote) : ''}</td>
+                </tr>`).join('') || '<tr><td colspan="5" class="muted text-center">Belum ada laporan kebaikan.</td></tr>'}
+              </tbody>
+            </table></div>
+          `}
+        ` : ''}
+
+        ${state.studentTab === 'pohon' ? `
+          <div class="grid-2" style="align-items:start;">
+            <div class="card-lg">
+              <h2 style="font-size:20px;font-weight:700;margin-bottom:16px;" class="text-center">${esc(t('student_tree_title'))}</h2>
+              ${renderKindnessTree(approvedCount, false)}
+              <p class="small muted text-center mt-16">${esc(t('student_tree_helper'))}</p>
+            </div>
+            <div>
+              <h3 style="font-size:17px;font-weight:700;margin-bottom:12px;">Lencana Apresiasi</h3>
+              <div class="stack-sm">
+                ${(state.ws.rewards || []).map((rw) => {
+                  const has = earned.some((e) => e.rewardId === rw.id);
+                  return `<div class="card" style="opacity:${has ? 1 : 0.58};display:flex;gap:14px;align-items:center;">
+                    <div style="width:42px;height:42px;border-radius:10px;background:${has ? 'var(--forest-50)' : 'var(--bg)'};border:1px solid ${has ? 'var(--forest-200)' : 'var(--border)'};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                      ${icon('award', 20, has ? '#146C43' : '#506159')}
+                    </div>
+                    <div>
+                      <div class="small" style="color:${has ? 'var(--forest-600)' : 'var(--muted)'};font-weight:600;">${has ? 'Sudah Diraih' : 'Target: ' + rw.criteriaLeaves + ' daun'}</div>
+                      <div style="font-weight:700;font-size:15px;">${esc(rw.rewardName)}</div>
+                      <div class="small muted">${esc(rw.description)}</div>
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      </div>`;
+    }
+
+    // ========================================================================
+    // RENDER: TEACHER VIEW (mirrors TeacherView.tsx)
+    // ========================================================================
+    function normStatus(st) {
+      const s = String(st || '').trim().replace(/^'+/, '').toLowerCase();
+      if (s === 'approved' || s === 'disetujui') return 'approved';
+      if (s === 'submitted' || s === 'menunggu' || s === 'menunggu_verifikasi' || s === 'terkirim') return 'submitted';
+      if (s === 'revision' || s === 'perlu_perbaikan' || s === 'revisi') return 'revision';
+      return 'draft';
+    }
+
+    function normClassId(cid) {
+      return String(cid || '').trim().replace(/^'+/, '').toLowerCase().replace(/^kelas[\s_\-]+/i, '').replace(/[\s\-]+/g, '_');
+    }
+
+    async function submitVerify(reportId, decision) {
+      const cleanId = String(reportId || '').trim();
+      const noteEl = document.getElementById('note-' + cleanId);
+      const note = noteEl ? noteEl.value : (state.verifyDraftNotes[cleanId] || '');
+      state.verifyDraftNotes[cleanId] = note;
+      if (decision === 'revision' && note.trim().length < 5) {
+        state.verifyErrors[cleanId] = 'Mohon isi catatan ramah dan spesifik minimal 5 karakter sebelum meminta perbaikan.';
+        showToast(state.verifyErrors[cleanId]);
+        render();
+        return;
+      }
+      delete state.verifyErrors[cleanId];
+      state.busy = true;
+      state.verifyingReportId = cleanId;
+      render();
+      try {
+        state.ws = await callGas('verifyReport', state.token, { reportId: cleanId, decision, note });
+        delete state.verifyDraftNotes[cleanId];
+        delete state.verifyErrors[cleanId];
+        showToast(decision === 'approved' ? 'Laporan disetujui!' : 'Dikembalikan untuk perbaikan.');
+      } catch (e) {
+        const msg = (e && e.message) ? e.message : 'Gagal menyimpan keputusan verifikasi. Silakan coba lagi.';
+        state.verifyErrors[cleanId] = msg;
+        showToast(msg);
+      } finally {
+        state.busy = false;
+        state.verifyingReportId = '';
+        render();
+      }
+    }
+
+    function renderTeacherView(u) {
+      const isActualAdmin = state.ws.user.role === 'admin';
+      const uClassKeys = new Set((u.teacherClassIds || []).map(normClassId).filter(Boolean));
+      const uUidLower = String(u.uid || '').trim().toLowerCase();
+      const myClasses = (state.ws.classes || []).filter((c) =>
+        u.role === 'admin' ||
+        uClassKeys.has(normClassId(c.id)) ||
+        uClassKeys.has(normClassId(c.name)) ||
+        (uUidLower && String(c.teacherUid || '').trim().toLowerCase() === uUidLower)
+      );
+      const allowedIds = myClasses.map((c) => c.id);
+      const allowedKeySet = new Set(allowedIds.map(normClassId).filter(Boolean));
+      const rawStudents = (state.ws.adminUsers && isActualAdmin)
+        ? state.ws.adminUsers.filter((s) => s.role === 'siswa' && (allowedKeySet.size ? allowedKeySet.has(normClassId(s.classId)) : true))
+        : (state.ws.students || []);
+      const students = rawStudents.filter((s) => s.isActive !== false);
+      const activeStudentUids = new Set(students.map((s) => String(s.uid || '').trim()));
+      const baseReports = (state.ws.reports || []).filter((r) => {
+        const sUid = String(r.studentUid || '').trim();
+        if (!activeStudentUids.has(sUid)) return false;
+        if (!isActualAdmin || !allowedKeySet.size) return true;
+        return allowedKeySet.has(normClassId(r.classId)) || activeStudentUids.has(sUid);
+      });
+
+      const q = state.teacherSearch.trim().toLowerCase();
+      const filteredReports = baseReports.filter((r) => {
+        const rStatus = normStatus(r.status);
+        return (
+          (state.teacherFilterClass === 'all' || normClassId(r.classId) === normClassId(state.teacherFilterClass)) &&
+          (state.teacherTab === 'verifikasi' && state.teacherFilterStatus === 'all'
+            ? rStatus === 'submitted'
+            : (state.teacherFilterStatus === 'all' || rStatus === state.teacherFilterStatus)) &&
+          (!q || (String(r.studentName || '') + ' ' + String(r.themeName || '') + ' ' + String(r.actionSummary || '')).toLowerCase().includes(q))
+        );
+      });
+      const pendingCount = baseReports.filter((r) => normStatus(r.status) === 'submitted').length;
+      const approvedCount = baseReports.filter((r) => normStatus(r.status) === 'approved').length;
+      const todaySubmitted = baseReports.filter((r) => r.activityDate === state.ws.today && normStatus(r.status) !== 'draft').length;
+
+      return `<div class="container-wide" style="padding-top:24px;padding-bottom:64px;">
+        ${renderLetterhead(state.ws.settings, 'Rekap Program TURI TUKAN — ' + u.fullName)}
+        <div class="page-head no-print">
+          <div>
+            <p class="kicker">${esc(u.fullName)} · Kelas: ${esc(myClasses.map((c) => c.name).join(', ') || '-')}</p>
+            <h1 class="page-h1">${esc(t('teacher_title'))}</h1>
+            <p class="text-sm muted" style="margin:2px 0 0;">${esc(t('teacher_subtitle'))}</p>
+          </div>
+          <div class="row">
+            <button class="btn" onclick="exportCsv((state.ws.reports || []).filter((r) => { const st = ((state.ws.adminUsers && state.ws.user.role === 'admin') ? state.ws.adminUsers : (state.ws.students || [])).find((s) => s.uid === r.studentUid); return !st || st.isActive !== false; }), 'rekap_guru_turi_tukan')">${icon('download', 14)} ${esc(t('teacher_btn_export_csv'))}</button>
+            <button class="btn btn-soft" onclick="window.print()">${icon('printer', 14)} ${esc(t('teacher_btn_print_pdf'))}</button>
+          </div>
+        </div>
+
+        ${myClasses.length === 0 ? `<div class="alert alert-warn mb-16 no-print">Belum ada kelas binaan yang terhubung ke akun guru ini. Hubungi Admin sekolah untuk mengisi kolom <strong>teacher_class_ids</strong> atau menetapkan wali kelas pada menu Rombongan Belajar.</div>` : ''}
+
+        <div class="tabs mb-20 no-print">
+          ${[
+            ['ringkasan', 'chart', 'Ringkasan'],
+            ['verifikasi', 'checkCircle', 'Verifikasi (' + pendingCount + ')'],
+            ['siswa', 'users', 'Daftar Siswa (' + students.length + ')'],
+            ['rekap', 'fileText', 'Rekap Laporan'],
+          ].map((it) => `<button class="tab-btn ${state.teacherTab === it[0] ? 'active' : ''}" onclick="state.teacherTab='${it[0]}';if('${it[0]}'==='verifikasi'){state.teacherFilterStatus='all';}render()">${icon(it[1], 14)} ${it[2]}</button>`).join('')}
+        </div>
+
+        <div class="grid-4 mb-20 no-print">
+          <div class="card"><div class="small muted">Siswa Binaan</div><div class="metric-val">${students.length}</div></div>
+          <div class="card"><div class="small muted">Terkirim Hari Ini</div><div class="metric-val">${todaySubmitted}</div></div>
+          <div class="card"><div class="small muted">Menunggu Verifikasi</div><div class="metric-val amber">${pendingCount}</div></div>
+          <div class="card"><div class="small muted">Disetujui</div><div class="metric-val green">${approvedCount}</div></div>
+        </div>
+
+        ${state.teacherTab === 'ringkasan' ? `
+          <div class="card">
+            <h2 style="font-size:17px;font-weight:700;margin-bottom:4px;">Sebaran Laporan per Tema</h2>
+            <p class="small muted mb-16">Evaluasi kebiasaan baik kelas binaan tanpa pemeringkatan antarsiswa.</p>
+            ${renderThemeBarChart(baseReports, state.ws.themes)}
+          </div>
+        ` : ''}
+
+        ${state.teacherTab === 'verifikasi' || state.teacherTab === 'rekap' ? `
+          <div class="row-between mb-16 no-print">
+            <div class="row">
+              <select style="width:auto;" onchange="state.teacherFilterClass=this.value;render()">
+                <option value="all">Semua Kelas Binaan</option>
+                ${myClasses.map((c) => `<option value="${esc(c.id)}" ${state.teacherFilterClass === c.id ? 'selected' : ''}>Kelas ${esc(c.name)}</option>`).join('')}
+              </select>
+              <select style="width:auto;" onchange="state.teacherFilterStatus=this.value;render()">
+                <option value="all">${state.teacherTab === 'verifikasi' ? 'Antrean Menunggu' : 'Semua Status'}</option>
+                <option value="submitted" ${state.teacherFilterStatus === 'submitted' ? 'selected' : ''}>Menunggu Verifikasi</option>
+                <option value="approved" ${state.teacherFilterStatus === 'approved' ? 'selected' : ''}>Disetujui</option>
+                <option value="revision" ${state.teacherFilterStatus === 'revision' ? 'selected' : ''}>Perlu Perbaikan</option>
+              </select>
+              <input placeholder="Cari siswa / tema..." value="${esc(state.teacherSearch)}" oninput="state.teacherSearch=this.value;render()" style="width:220px;" />
+            </div>
+          </div>
+          <div class="stack">
+            ${filteredReports.map((r) => {
+              const rStatus = normStatus(r.status);
+              const draftNote = state.verifyDraftNotes[r.id] !== undefined ? state.verifyDraftNotes[r.id] : '';
+              const cardErr = state.verifyErrors[r.id] || '';
+              const isCardBusy = state.busy && state.verifyingReportId === r.id;
+              return `<div class="card">
+              <div class="row-between">
+                <div>
+                  <strong style="font-size:15px;">${esc(r.studentName)}</strong>
+                  <span class="small muted"> · Kelas ${esc(r.className)} · ${esc(formatIndoDate(r.activityDate))}</span>
+                  <div class="kicker" style="margin-top:4px;">${esc(r.themeName)}</div>
+                </div>
+                <span class="status-${rStatus}">${esc(statusLabel(rStatus))}</span>
+              </div>
+              ${r.actionSummary ? `<p class="text-sm" style="font-weight:600;margin:8px 0 4px;">${esc(r.actionSummary)}</p>` : ''}
+              <p class="text-sm" style="margin:0 0 8px;line-height:1.55;">${esc(r.story)}</p>
+              ${r.parentConfirmed ? `<p class="small" style="color:var(--forest-700);margin:4px 0;">Terkonfirmasi orang tua${r.parentNote ? ': "' + esc(r.parentNote) + '"' : ''}</p>` : ''}
+              ${rStatus === 'submitted' ? `<div class="no-print mt-12" style="padding-top:12px;border-top:1px solid var(--border);">
+                <label>${esc(t('teacher_note_label'))}</label>
+                <textarea id="note-${esc(r.id)}" data-report-id="${esc(r.id)}" oninput="state.verifyDraftNotes[this.getAttribute('data-report-id')]=this.value" placeholder="${esc(t('teacher_note_placeholder'))}" style="min-height:64px;">${esc(draftNote)}</textarea>
+                ${cardErr ? `<div class="alert alert-danger mt-8" role="alert">${esc(cardErr)}</div>` : ''}
+                <div class="row mt-8">
+                  <button class="btn btn-primary" data-report-id="${esc(r.id)}" ${state.busy ? 'disabled' : ''} onclick="submitVerify(this.getAttribute('data-report-id'),'approved')">${icon('checkCircle', 15)} ${isCardBusy ? 'Menyimpan...' : esc(t('teacher_btn_approve'))}</button>
+                  <button class="btn btn-danger" data-report-id="${esc(r.id)}" ${state.busy ? 'disabled' : ''} onclick="submitVerify(this.getAttribute('data-report-id'),'revision')">${esc(t('teacher_btn_revision'))}</button>
+                </div>
+              </div>` : (r.latestTeacherNote ? `<div class="small muted mt-8" style="padding-top:8px;border-top:1px solid var(--border);">Catatan verifikasi: "${esc(r.latestTeacherNote)}" (${esc(r.verifiedByName)})</div>` : '')}
+            </div>`;
+            }).join('') || '<div class="card muted text-sm text-center">Belum ada laporan pada filter ini.</div>'}
+          </div>
+        ` : ''}
+
+        ${state.teacherTab === 'siswa' ? `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Nama Siswa</th><th>Username</th><th>Kelas</th><th>Orang Tua</th><th>Disetujui</th></tr></thead>
+            <tbody>${students.map((s) => {
+              const cnt = baseReports.filter((r) => r.studentUid === s.uid && r.status === 'approved').length;
+              return `<tr>
+                <td><strong>${esc(s.fullName)}</strong></td>
+                <td class="mono small">${esc(s.username)}</td>
+                <td>Kelas ${esc(s.className || '-')}</td>
+                <td class="muted">${esc(s.parentName || '-')}</td>
+                <td class="tabular" style="font-weight:600;color:var(--forest-700);">${cnt} daun</td>
+              </tr>`;
+            }).join('') || '<tr><td colspan="5" class="muted text-center">Belum ada siswa di kelas binaan.</td></tr>'}</tbody>
+          </table></div>
+        ` : ''}
+        ${renderSignature(state.ws.settings, u.fullName)}
+      </div>`;
+    }
+
+    // ========================================================================
+    // RENDER: PARENT VIEW (mirrors ParentView.tsx)
+    // ========================================================================
+    async function submitParentConfirm(reportId) {
+      const confirmed = document.getElementById('pc-chk-' + reportId).checked;
+      const note = document.getElementById('pc-note-' + reportId).value;
+      state.busy = true; render();
+      try {
+        state.ws = await callGas('confirmReportByParent', state.token, { reportId, confirmed, note });
+        showToast('Terima kasih! Konfirmasi dan semangat Ayah/Bunda telah tersimpan.');
+      } catch (e) {
+        showToast(e.message);
+      } finally {
+        state.busy = false; render();
+      }
+    }
+
+    function getEffectiveParentKids(parentUser, allUsers) {
+      if (!parentUser || parentUser.role !== 'orang_tua') return [];
+      const list = Array.isArray(allUsers) ? allUsers : [];
+      const students = list.filter((s) => s.role === 'siswa');
+      const parents = list.filter((p) => p.role === 'orang_tua');
+      const pUid = String(parentUser.uid || '').trim();
+      const pUn = String(parentUser.username || '').trim().toLowerCase();
+      const pName = String(parentUser.fullName || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const nameIsUnique = Boolean(pName) && parents.filter((p) => String(p.fullName || '').trim().toLowerCase().replace(/\s+/g, ' ') === pName).length === 1;
+      const linkedTokens = new Set((parentUser.linkedStudentIds || []).map((x) => String(x || '').trim()).filter(Boolean));
+      const linkedLower = new Set(Array.from(linkedTokens).map((x) => x.toLowerCase()));
+      return students.filter((s) => {
+        const sUid = String(s.uid || '').trim();
+        const sUn = String(s.username || '').trim().toLowerCase();
+        const spUid = String(s.parentUid || '').trim();
+        const spName = String(s.parentName || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        if (sUid && linkedTokens.has(sUid)) return true;
+        if (sUn && linkedLower.has(sUn)) return true;
+        if (spUid && (spUid === pUid || (pUn && spUid.toLowerCase() === pUn))) return true;
+        if (!spUid && nameIsUnique && spName && spName === pName) return true;
+        return false;
+      });
+    }
+
+    function renderParentView(u) {
+      const isActualAdmin = state.ws.user.role === 'admin';
+      const allKids = (state.ws.adminUsers && isActualAdmin)
+        ? getEffectiveParentKids(u, state.ws.adminUsers)
+        : (state.ws.students || []);
+      if (!state.parentChildUid || !allKids.some((k) => k.uid === state.parentChildUid)) {
+        state.parentChildUid = (allKids[0] && allKids[0].uid) || '';
+      }
+      const child = allKids.find((k) => k.uid === state.parentChildUid) || null;
+      const childClass = child ? (state.ws.classes || []).find((c) => c.id === child.classId) : null;
+      const reports = (state.ws.reports || []).filter((r) => child && r.studentUid === child.uid && r.status !== 'draft');
+      const approvedCount = reports.filter((r) => r.status === 'approved').length;
+      const th = getTodayTheme();
+
+      return `<div class="container-narrow" style="padding-top:24px;padding-bottom:64px;">
+        <div class="page-head">
+          <div>
+            <p class="kicker">${esc(t('parent_title'))}</p>
+            <h1 class="page-h1">Selamat datang, ${esc(u.fullName)}</h1>
+            ${child ? `<p class="text-sm muted" style="margin:4px 0 0;">Aktivitas kebaikan: <strong style="color:var(--ink);">${esc(child.fullName)}</strong> · Kelas ${esc(child.className || '-')}${childClass && childClass.teacherName ? ' · Wali Kelas: ' + esc(childClass.teacherName) : ''}</p>` : '<p class="text-sm muted" style="margin:4px 0 0;">Belum ada akun anak yang ditautkan oleh Admin sekolah.</p>'}
+          </div>
+          <div class="row">
+            ${allKids.length > 1 ? `<select style="width:auto;" onchange="state.parentChildUid=this.value;render()">${allKids.map((k) => `<option value="${esc(k.uid)}" ${state.parentChildUid === k.uid ? 'selected' : ''}>${esc(k.fullName)}</option>`).join('')}</select>` : ''}
+            <div class="tabs">
+              <button class="tab-btn ${state.parentTab === 'beranda' ? 'active' : ''}" onclick="state.parentTab='beranda';render()">Ringkasan</button>
+              <button class="tab-btn ${state.parentTab === 'riwayat' ? 'active' : ''}" onclick="state.parentTab='riwayat';render()">Riwayat Anak</button>
+              <button class="tab-btn ${state.parentTab === 'pohon' ? 'active' : ''}" onclick="state.parentTab='pohon';render()">Pohon Kebaikan</button>
+            </div>
+          </div>
+        </div>
+
+        ${state.parentTab === 'beranda' ? `
+          <div class="grid-2 mb-20" style="align-items:start;">
+            <div class="card">
+              <p class="kicker">Tema Hari Ini · ${esc(th.weekdayLabel)}</p>
+              <div style="margin:8px 0 12px;">${renderThemeIllustration(th.illustrationKey || 'family', 'theme-illus-sm')}</div>
+              <h3 class="card-h3">${esc(th.themeName)}</h3>
+              <p class="text-sm muted" style="margin:6px 0 0;">${esc(th.description)}</p>
+            </div>
+            <div class="card">
+              ${renderKindnessTree(approvedCount, true)}
+              <div class="divider"></div>
+              <p class="small muted" style="margin:0;">${esc(t('parent_helper_note'))}</p>
+            </div>
+          </div>
+          <h2 style="font-size:18px;font-weight:700;margin-bottom:12px;">Laporan Kebaikan Ananda</h2>
+          <div class="stack">
+            ${reports.map((r) => `<div class="card">
+              <div class="row-between">
+                <div>
+                  <strong>${esc(r.themeName)}</strong>
+                  <span class="small muted"> · ${esc(formatIndoDate(r.activityDate))}</span>
+                </div>
+                <span class="status-${r.status}">${esc(statusLabel(r.status))}</span>
+              </div>
+              ${r.actionSummary ? `<p class="text-sm" style="font-weight:600;margin:8px 0 4px;">${esc(r.actionSummary)}</p>` : ''}
+              <p class="text-sm muted" style="margin:0 0 12px;">${esc(r.story)}</p>
+              <div style="padding-top:12px;border-top:1px solid var(--border);">
+                <label class="checkbox-row mb-12">
+                  <input id="pc-chk-${esc(r.id)}" type="checkbox" ${r.parentConfirmed ? 'checked' : ''} />
+                  ${esc(t('parent_confirm_label'))}
+                </label>
+                <textarea id="pc-note-${esc(r.id)}" placeholder="${esc(t('parent_note_placeholder'))}" style="min-height:60px;">${esc(r.parentNote)}</textarea>
+                <button class="btn btn-primary mt-12" ${state.busy ? 'disabled' : ''} onclick="submitParentConfirm('${esc(r.id)}')">${icon('heart', 14)} ${esc(t('parent_btn_confirm'))}</button>
+              </div>
+            </div>`).join('') || '<div class="card muted text-sm text-center">Belum ada laporan kebaikan dari anak yang tertaut.</div>'}
+          </div>
+        ` : ''}
+
+        ${state.parentTab === 'riwayat' ? `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Tanggal</th><th>Tema</th><th>Cerita</th><th>Status</th><th>Konfirmasi</th></tr></thead>
+            <tbody>${reports.map((r) => `<tr>
+              <td class="mono small" style="white-space:nowrap;">${esc(r.activityDate)}</td>
+              <td><strong>${esc(r.themeName)}</strong></td>
+              <td class="small">${esc(r.story)}</td>
+              <td><span class="status-${r.status}">${esc(statusLabel(r.status))}</span></td>
+              <td class="small">${r.parentConfirmed ? '<span style="color:#0F5132;font-weight:600;">Terkonfirmasi</span>' : '<span class="muted">Belum</span>'}</td>
+            </tr>`).join('') || '<tr><td colspan="5" class="muted text-center">Belum ada riwayat laporan.</td></tr>'}</tbody>
+          </table></div>
+        ` : ''}
+
+        ${state.parentTab === 'pohon' ? `
+          <div class="card-lg" style="max-width:460px;margin:0 auto;">
+            <h2 class="text-center mb-16" style="font-size:20px;font-weight:700;">Pohon Kebaikan ${esc(child ? child.fullName : '')}</h2>
+            ${renderKindnessTree(approvedCount, false)}
+          </div>
+        ` : ''}
+      </div>`;
+    }
+
+    // ========================================================================
+    // RENDER: ADMIN VIEW (exact sidebar + dashboard layout matching AdminView.tsx)
+    // ========================================================================
+    function openAdminUser(uid) {
+      state.confirmDeleteUid = '';
+      if (!uid) {
+        state.detailUserUid = '';
+        state.editingUser = { uid:'', fullName:'', role:'siswa', username:'', password:DEFAULT_PASS.siswa, classId:(state.ws.classes[0]||{}).id||'', parentUid:'', teacherClassIds:[], linkedStudentIds:[], studentNumber:'', nisn:'', birthPlaceDate:'', employeeNo:'', phone:'', email:'', isActive:true };
+      } else {
+        const u = (state.ws.adminUsers || []).find((x) => x.uid === uid);
+        if (!u) return;
+        state.detailUserUid = '';
+        state.editingUser = JSON.parse(JSON.stringify(u));
+        if (u.role === 'orang_tua') {
+          state.editingUser.linkedStudentIds = getEffectiveParentKids(u, state.ws.adminUsers || []).map((k) => k.uid);
+        }
+        state.editingUser.password = '';
+      }
+      render();
+    }
+
+    function openAdminUserDetail(uid) {
+      state.editingUser = null;
+      state.confirmDeleteUid = '';
+      state.detailUserUid = state.detailUserUid === uid ? '' : uid;
+      render();
+    }
+
+    function suggestUsernameFromName(fullName, role) {
+      const firstWord = String(fullName || '').trim().toLowerCase().replace(/[^a-z0-9\s]/g,'').split(/\s+/).filter((p)=>p && !['ibu','bu','pak','bapak','drs','hj','h','mpd','spd'].includes(p))[0] || '';
+      return firstWord ? (ROLE_PREFIX[role] || 'sw_') + firstWord : '';
+    }
+
+    function handleAdminNameInput(val) {
+      const eu = state.editingUser;
+      if (!eu) return;
+      eu.fullName = val;
+      if (!eu.uid) {
+        eu.username = suggestUsernameFromName(val, eu.role);
+        const uEl = document.getElementById('au-user');
+        if (uEl) uEl.value = eu.username;
+      }
+    }
+
+    function handleAdminRoleChange(nextRole) {
+      const eu = state.editingUser;
+      if (!eu) return;
+      ['au-name','au-phone','au-email'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) eu[['fullName','phone','email'][i]] = el.value;
+      });
+      eu.role = nextRole;
+      if (!eu.uid) {
+        eu.username = suggestUsernameFromName(eu.fullName, nextRole);
+        eu.password = DEFAULT_PASS[nextRole];
+      }
+      render();
+    }
+
+    function applyUserSearchFilter() {
+      const q = String(state.userSearch || '').trim().toLowerCase();
+      document.querySelectorAll('.admin-user-row').forEach((tr) => {
+        const hay = tr.getAttribute('data-search') || '';
+        tr.style.display = !q || hay.includes(q) ? '' : 'none';
+      });
+    }
+
+    function handleUserSearchInput(val) {
+      state.userSearch = val;
+      applyUserSearchFilter();
+    }
+
+    async function saveAdminUser() {
+      const eu = state.editingUser;
+      const payload = {
+        uid: eu.uid,
+        fullName: document.getElementById('au-name').value,
+        role: document.getElementById('au-role').value,
+        username: document.getElementById('au-user').value,
+        password: document.getElementById('au-pass').value,
+        classId: document.getElementById('au-class') ? document.getElementById('au-class').value : '',
+        parentUid: document.getElementById('au-parent') ? document.getElementById('au-parent').value : '',
+        teacherClassIds: Array.from(document.querySelectorAll('.adm-tc:checked')).map((el) => el.value),
+        linkedStudentIds: Array.from(document.querySelectorAll('.adm-ls:checked')).map((el) => el.value),
+        studentNumber: document.getElementById('au-nis') ? document.getElementById('au-nis').value : '',
+        nisn: document.getElementById('au-nisn') ? document.getElementById('au-nisn').value : '',
+        birthPlaceDate: document.getElementById('au-ttl') ? document.getElementById('au-ttl').value : '',
+        employeeNo: document.getElementById('au-nip') ? document.getElementById('au-nip').value : '',
+        phone: document.getElementById('au-phone').value,
+        email: document.getElementById('au-email').value,
+        isActive: document.getElementById('au-active').checked,
+      };
+      state.busy = true; render();
+      try {
+        state.ws = await callGas('adminSaveUser', state.token, payload);
+        state.editingUser = null;
+        showToast(eu.uid ? 'Perubahan akun disimpan & koneksi disinkronkan!' : 'Akun baru dibuat & koneksi disinkronkan!');
+      } catch (e) { showToast(e.message); }
+      finally { state.busy = false; render(); }
+    }
+
+    function askDeleteUser(uid) {
+      state.confirmDeleteUid = uid;
+      render();
+    }
+
+    async function confirmDeleteUser(uid) {
+      state.busy = true; render();
+      try {
+        state.ws = await callGas('adminDeleteUser', state.token, uid);
+        state.confirmDeleteUid = '';
+        if (state.detailUserUid === uid) state.detailUserUid = '';
+        if (state.editingUser && state.editingUser.uid === uid) state.editingUser = null;
+        showToast('Akun pengguna berhasil dihapus dan semua koneksi dibersihkan!');
+      } catch (e) { showToast(e.message); }
+      finally { state.busy = false; render(); }
+    }
+
+    async function toggleAdminUserActive(uid, nextActive) {
+      state.busy = true; render();
+      try {
+        state.ws = await callGas('adminToggleUserActive', state.token, uid, nextActive);
+        showToast(nextActive ? 'Akun berhasil diaktifkan kembali.' : 'Akun dinonaktifkan dan sesi loginnya dicabut.');
+      } catch (e) { showToast(e.message); }
+      finally { state.busy = false; render(); }
+    }
+
+    async function resetAdminUserPassword(uid) {
+      state.busy = true; render();
+      try {
+        const res = await callGas('adminResetUserPassword', state.token, uid);
+        state.ws = res.workspace;
+        showToast('Password ' + res.username + ' direset ke default: ' + res.defaultPassword);
+      } catch (e) { showToast(e.message); }
+      finally { state.busy = false; render(); }
+    }
+
+    async function saveSchoolIdentity(e) {
+      e.preventDefault();
+      const obj = {};
+      Array.from(e.target.elements).forEach((el) => {
+        if (el.name) obj[el.name] = el.type === 'checkbox' ? String(el.checked) : el.value;
+      });
+      state.busy = true; render();
+      try {
+        state.ws = await callGas('adminSaveSchoolSettings', state.token, obj);
+        showToast('Identitas sekolah berhasil disimpan di sheet school_settings!');
+      } catch (err) { showToast(err.message); }
+      finally { state.busy = false; render(); }
+    }
+
+    async function saveUiTextRow(key) {
+      const val = document.getElementById('uit-' + key).value;
+      state.busy = true; render();
+      try {
+        state.ws = await callGas('adminSaveUiText', state.token, key, val);
+        showToast('Teks "' + key + '" diperbarui di sheet ui_texts!');
+      } catch (err) { showToast(err.message); }
+      finally { state.busy = false; render(); }
+    }
+
+    async function runCleanupDuplicates() {
+      state.busy = true; render();
+      try {
+        state.ws = await callGas('adminCleanupDuplicates', state.token);
+        showToast('Akun dan data ganda berhasil dibersihkan dari Google Sheets!');
+      } catch (err) { showToast(err.message); }
+      finally { state.busy = false; render(); }
+    }
+
+    async function runReconcileUserSheets() {
+      state.busy = true; render();
+      try {
+        const res = await callGas('adminReconcileUserSheets', state.token);
+        state.ws = res.workspace || res;
+        const r = res.result || {};
+        const moved = Number(r.moved || 0);
+        const migrated = Number(r.migrated || 0);
+        const fixed = Number(r.fixedRole || 0);
+        showToast(
+          'Sheet user dirapikan! Dipindahkan: ' + moved +
+          ', dimigrasikan: ' + migrated +
+          ', peran diperbaiki: ' + fixed + '.'
+        );
+      } catch (err) { showToast(err.message); }
+      finally { state.busy = false; render(); }
+    }
+
+    async function runClearReportsAndQueues() {
+      state.busy = true; render();
+      try {
+        const res = await callGas('adminClearReportsAndQueues', state.token);
+        state.ws = res.workspace || res;
+        state.confirmClearReports = false;
+        showToast(res.message || 'Data ringkasan & antrean semua kelas telah dikosongkan.');
+      } catch (err) {
+        showToast(err && err.message ? err.message : String(err));
+      } finally {
+        state.busy = false; render();
+      }
+    }
+
+    function filterUiTextRows(q) {
+      state.textSearch = q;
+      const needle = String(q || '').toLowerCase();
+      document.querySelectorAll('.ui-text-row').forEach((tr) => {
+        const hay = tr.getAttribute('data-search') || '';
+        tr.style.display = !needle || hay.includes(needle) ? '' : 'none';
+      });
+    }
+
+    async function loadSyncConfig() {
+      state.syncLoading = true;
+      state.syncError = '';
+      render();
+      try {
+        state.syncConfig = await callGas('getSyncConfig', state.token);
+      } catch (err) {
+        state.syncError = err && err.message ? err.message : String(err);
+      } finally {
+        state.syncLoading = false;
+        render();
+      }
+    }
+
+    function openAdminTab(tabId) {
+      state.tab = tabId;
+      render();
+      if (tabId === 'sinkron') {
+        loadSyncConfig();
+      }
+    }
+
+    function toggleSyncSecretVis() {
+      state.syncSecretVisible = !state.syncSecretVisible;
+      render();
+    }
+
+    function copyInputValue(inputId, label) {
+      const el = document.getElementById(inputId);
+      if (!el || !el.value) {
+        showToast(label + ' belum tersedia.');
+        return;
+      }
+      const text = el.value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(label + ' berhasil disalin!'))
+          .catch(() => {
+            const prevType = el.type;
+            el.type = 'text';
+            el.select();
+            try { document.execCommand('copy'); showToast(label + ' berhasil disalin!'); }
+            catch (e) { showToast('Salin manual dari kotak input.'); }
+            el.type = prevType;
+          });
+      } else {
+        const prevType = el.type;
+        el.type = 'text';
+        el.select();
+        try { document.execCommand('copy'); showToast(label + ' berhasil disalin!'); }
+        catch (e) { showToast('Salin manual dari kotak input.'); }
+        el.type = prevType;
+      }
+    }
+
+    async function rotateSyncSecret() {
+      state.syncLoading = true;
+      state.syncError = '';
+      render();
+      try {
+        state.syncConfig = await callGas('regenerateSyncSecret', state.token);
+        state.syncSecretVisible = true;
+        showToast('Token sinkronisasi baru dibuat! Perbarui token di aplikasi Firebase.');
+      } catch (err) {
+        state.syncError = err && err.message ? err.message : String(err);
+      } finally {
+        state.syncLoading = false;
+        render();
+      }
+    }
+
+    function renderAdminView() {
+      const users = state.ws.adminUsers || [];
+      const classes = state.ws.classes || [];
+      const themes = state.ws.themes || [];
+      const rewards = state.ws.rewards || [];
+      const reports = state.ws.reports || [];
+      const settings = state.ws.settings || {};
+      const parents = users.filter((u) => u.role === 'orang_tua');
+      const students = users.filter((u) => u.role === 'siswa');
+      const activeStudents = students.filter((u) => u.isActive !== false);
+      const activeStudentUids = new Set(activeStudents.map((u) => u.uid));
+      const activeReports = reports.filter((r) => activeStudentUids.has(r.studentUid));
+      const inactiveReportCount = reports.length - activeReports.length;
+      const completeness = calculateSchoolCompleteness(settings);
+
+      const submittedTotal = activeReports.filter((r) => r.status !== 'draft').length;
+      const approvedTotal = activeReports.filter((r) => r.status === 'approved').length;
+      const verifyRate = submittedTotal ? Math.round((approvedTotal / submittedTotal) * 100) : 0;
+
+      const filteredReports = activeReports.filter((r) =>
+        (state.adminFilterClass === 'all' || r.classId === state.adminFilterClass) &&
+        (state.adminFilterStatus === 'all' || r.status === state.adminFilterStatus)
+      );
+      const filteredUsers = users.filter((u) => state.userRoleFilter === 'all' || u.role === state.userRoleFilter);
+
+      // Detect duplicate accounts
+      const seenUid = {}; const seenName = {}; let dupCount = 0;
+      users.forEach((u) => {
+        const un = String(u.username || '').trim().toLowerCase();
+        if (seenUid[u.uid] || (un && seenName[un])) dupCount++;
+        seenUid[u.uid] = true; if (un) seenName[un] = true;
+      });
+
+      const navItems = [
+        ['ringkasan', 'chart', t('admin_tab_overview', 'Monitoring & Rekap')],
+        ['pengguna', 'users', t('admin_tab_users', 'Akun & Koneksi User')],
+        ['kelas', 'layers', t('admin_tab_classes', 'Rombongan Belajar')],
+        ['tema', 'calendar', t('admin_tab_themes', 'Tema & Jadwal')],
+        ['lencana', 'award', t('admin_tab_rewards', 'Lencana Apresiasi')],
+        ['identitas', 'building', t('admin_tab_school', 'Identitas Sekolah') + ' (' + completeness.percent + '%)'],
+        ['teks', 'type', t('admin_tab_texts', 'Teks Aplikasi')],
+        ['sinkron', 'refresh', t('admin_tab_sync', 'Sinkronisasi Firebase')],
+      ];
+
+      return `<div class="container-wide" style="padding-top:24px;padding-bottom:64px;">
+        ${renderLetterhead(settings, 'Laporan Rekapitulasi Sekolah — Program TURI TUKAN')}
+        <div class="admin-layout">
+          <aside class="admin-sidebar no-print">
+            <div class="admin-sidebar-head">
+              <div class="small muted">Admin Sekolah</div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(settings.school_name || 'SDN Harapan Nusantara')}</div>
+              <div class="small muted" style="margin-top:2px;">${settings.npsn ? 'NPSN ' + esc(settings.npsn) + ' · ' : ''}${esc(settings.academic_year || '2026/2027')}</div>
+            </div>
+            <nav>
+              ${navItems.map((it) => `<button class="admin-nav-btn ${state.tab === it[0] ? 'active' : ''}" onclick="openAdminTab('${it[0]}')">${icon(it[1], 16)} ${esc(it[2])}</button>`).join('')}
+            </nav>
+          </aside>
+
+          <section class="stack">
+            ${state.tab === 'ringkasan' ? `
+              ${inactiveReportCount > 0 ? `<div class="alert alert-warn row-between no-print" style="flex-wrap:wrap;gap:10px;">
+                <span>Ditemukan <strong>${inactiveReportCount}</strong> data laporan/antrean dari siswa yang sudah tidak aktif atau terhapus. Data tersebut telah disembunyikan dari ringkasan &amp; antrean kelas, dan dapat dihapus permanen dari Google Sheets.</span>
+                <button class="btn btn-danger btn-sm" ${state.busy ? 'disabled' : ''} onclick="state.confirmClearReports=true;render()">${icon('trash', 13)} Hapus Ringkasan &amp; Antrean</button>
+              </div>` : ''}
+              ${state.confirmClearReports ? `<div class="alert alert-error row-between no-print" style="flex-wrap:wrap;gap:10px;">
+                <span>Yakin ingin menghapus seluruh data ringkasan &amp; antrean <strong>semua kelas</strong> (${reports.length} laporan, termasuk riwayat verifikasi guru, konfirmasi orang tua, lencana siswa, dan notifikasi)? Data akun user, kelas, tema, master lencana, dan identitas sekolah <strong>tetap aman</strong>.</span>
+                <div class="row">
+                  <button class="btn btn-sm" ${state.busy ? 'disabled' : ''} onclick="state.confirmClearReports=false;render()">Batal</button>
+                  <button class="btn btn-danger btn-sm" ${state.busy ? 'disabled' : ''} onclick="runClearReportsAndQueues()">${icon('trash', 13)} ${state.busy ? 'Menghapus...' : 'Ya, Hapus Semua'}</button>
+                </div>
+              </div>` : ''}
+              <div class="grid-4">
+                <div class="card"><div class="small muted">Siswa Aktif</div><div class="metric-val">${activeStudents.length}</div></div>
+                <div class="card"><div class="small muted">Kelas Aktif</div><div class="metric-val">${classes.filter((c) => c.isActive).length}</div></div>
+                <div class="card"><div class="small muted">Total Laporan Masuk</div><div class="metric-val">${submittedTotal}</div></div>
+                <div class="card"><div class="small muted">Terverifikasi</div><div class="metric-val green">${verifyRate}%</div></div>
+              </div>
+              <div class="card">
+                <div class="row-between mb-16">
+                  <div>
+                    <h2 style="font-size:18px;font-weight:700;">Sebaran Laporan per Tema</h2>
+                    <p class="small muted" style="margin:2px 0 0;">Evaluasi program tanpa pemeringkatan publik antarsiswa.</p>
+                  </div>
+                  <div class="row no-print">
+                    <select style="width:auto;padding:7px 10px;font-size:12px;" onchange="state.adminFilterClass=this.value;render()">
+                      <option value="all">Semua Kelas</option>
+                      ${classes.map((c) => `<option value="${esc(c.id)}" ${state.adminFilterClass === c.id ? 'selected' : ''}>Kelas ${esc(c.name)}</option>`).join('')}
+                    </select>
+                    <select style="width:auto;padding:7px 10px;font-size:12px;" onchange="state.adminFilterStatus=this.value;render()">
+                      <option value="all">Semua Status</option>
+                      <option value="submitted" ${state.adminFilterStatus === 'submitted' ? 'selected' : ''}>Menunggu Verifikasi</option>
+                      <option value="approved" ${state.adminFilterStatus === 'approved' ? 'selected' : ''}>Disetujui</option>
+                      <option value="revision" ${state.adminFilterStatus === 'revision' ? 'selected' : ''}>Perlu Perbaikan</option>
+                    </select>
+                    <button class="btn btn-primary btn-sm" onclick="exportCsv((state.ws.reports || []).filter((r) => { const u = (state.ws.adminUsers || []).find((x) => x.uid === r.studentUid); return u && u.role === 'siswa' && u.isActive !== false; }), 'rekap_sekolah_turi_tukan')">${icon('download', 14)} Unduh CSV</button>
+                    <button class="btn btn-sm" onclick="window.print()">${icon('printer', 14)} Cetak</button>
+                    <button class="btn btn-danger btn-sm" ${state.busy ? 'disabled' : ''} onclick="state.confirmClearReports=true;render()">${icon('trash', 14)} Hapus Ringkasan &amp; Antrean</button>
+                  </div>
+                </div>
+                ${renderThemeBarChart(filteredReports, themes)}
+              </div>
+              <div class="table-wrap"><table>
+                <thead><tr><th>Tanggal</th><th>Siswa</th><th>Kelas</th><th>Tema</th><th>Status</th></tr></thead>
+                <tbody>${filteredReports.slice(0, 25).map((r) => `<tr>
+                  <td class="mono small" style="white-space:nowrap;">${esc(r.activityDate)}</td>
+                  <td><strong>${esc(r.studentName)}</strong></td>
+                  <td>Kelas ${esc(r.className)}</td>
+                  <td>${esc(r.themeName)}</td>
+                  <td><span class="status-${r.status}">${esc(statusLabel(r.status))}</span></td>
+                </tr>`).join('') || '<tr><td colspan="5" class="muted text-center">Belum ada laporan pada filter ini.</td></tr>'}</tbody>
+              </table></div>
+            ` : ''}
+
+            ${state.tab === 'pengguna' ? (() => {
+              const currentUid = (state.ws.user && state.ws.user.uid) || '';
+              const statusFilteredUsers = filteredUsers.filter((u) =>
+                state.userStatusFilter === 'all' ||
+                (state.userStatusFilter === 'active' ? u.isActive : !u.isActive)
+              );
+              const detailUser = state.detailUserUid ? users.find((u) => u.uid === state.detailUserUid) : null;
+              const deleteTarget = state.confirmDeleteUid ? users.find((u) => u.uid === state.confirmDeleteUid) : null;
+              const misplacedUsers = users.filter((u) => u.sheetName && u.expectedSheet && u.sheetName !== u.expectedSheet);
+              const misplacedParents = misplacedUsers.filter((u) => u.expectedSheet === 'users_orang_tua').length;
+              const searchNeedle = String(state.userSearch || '').trim().toLowerCase();
+              const getSearchKey = (u) => [u.fullName, u.username, u.className, u.parentName, u.studentNumber, u.nisn, u.birthPlaceDate, u.employeeNo, u.email, u.phone].join(' ').toLowerCase();
+
+              return `
+              ${misplacedUsers.length > 0 ? `<div class="alert alert-warn row-between" style="flex-wrap:wrap;gap:10px;">
+                <span>Ditemukan <strong>${misplacedUsers.length}</strong> akun yang masih berada di sheet yang belum sesuai${misplacedParents > 0 ? ' (termasuk <strong>' + misplacedParents + '</strong> akun Orang Tua yang perlu dipindahkan ke <span class="mono">users_orang_tua</span>)' : ''}. Akun sudah terbaca otomatis dengan peran yang benar, tetapi sebaiknya dipindahkan agar isi Google Sheets rapi.</span>
+                <button class="btn btn-sm" style="border-color:var(--warn);color:var(--warn);background:#fff;" ${state.busy ? 'disabled' : ''} onclick="runReconcileUserSheets()">Rapikan & Pindahkan ke Sheet Peran</button>
+              </div>` : ''}
+
+              ${dupCount > 0 ? `<div class="alert alert-error row-between">
+                <span>Ditemukan <strong>${dupCount}</strong> baris akun ganda di Google Sheets (biasanya akibat setup awal berjalan dua kali bersamaan).</span>
+                <button class="btn btn-danger btn-sm" ${state.busy ? 'disabled' : ''} onclick="runCleanupDuplicates()">Hapus Duplikat Sekarang</button>
+              </div>` : ''}
+
+              ${deleteTarget ? `<div class="alert alert-error row-between">
+                <span>Yakin hapus akun <strong>${esc(deleteTarget.fullName)}</strong> (<span class="mono">${esc(deleteTarget.username)}</span>)? Semua koneksi kelas/keluarga dan sesi loginnya akan dilepaskan.</span>
+                <div class="row">
+                  <button class="btn btn-sm" ${state.busy ? 'disabled' : ''} onclick="state.confirmDeleteUid='';render()">Batal</button>
+                  <button class="btn btn-danger btn-sm" ${state.busy ? 'disabled' : ''} onclick="confirmDeleteUser('${esc(deleteTarget.uid)}')">${icon('trash', 13)} Ya, Hapus Permanen</button>
+                </div>
+              </div>` : ''}
+
+              <div class="row-between">
+                <div>
+                  <h2 style="font-size:19px;font-weight:700;">Akun & Koneksi User (CRUD Lengkap)</h2>
+                  <p class="small muted" style="margin:2px 0 0;">Kode username: <span class="mono">gr_</span> (gr_123), <span class="mono">ot_</span> (ot_123), <span class="mono">sw_</span> (sw_123).</p>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="openAdminUser('')">${icon('plus', 14)} Tambah Akun</button>
+              </div>
+
+              <div class="row" style="justify-content:space-between;">
+                <div class="row" style="flex:1;min-width:220px;">
+                  <div style="position:relative;flex:1;max-width:300px;">
+                    <input placeholder="Cari nama, username, NIS, NISN, NIP, kelas..." value="${esc(state.userSearch)}" oninput="handleUserSearchInput(this.value)" style="padding-left:32px;" />
+                    <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;">${icon('search', 14)}</span>
+                  </div>
+                  <select style="width:auto;padding:7px 10px;font-size:12px;" onchange="state.userRoleFilter=this.value;render()">
+                    <option value="all" ${state.userRoleFilter === 'all' ? 'selected' : ''}>Semua Peran (${users.length})</option>
+                    <option value="siswa" ${state.userRoleFilter === 'siswa' ? 'selected' : ''}>Siswa (${students.length})</option>
+                    <option value="guru" ${state.userRoleFilter === 'guru' ? 'selected' : ''}>Guru (${users.filter((u) => u.role === 'guru').length})</option>
+                    <option value="orang_tua" ${state.userRoleFilter === 'orang_tua' ? 'selected' : ''}>Orang Tua (${parents.length})</option>
+                    <option value="admin" ${state.userRoleFilter === 'admin' ? 'selected' : ''}>Admin (${users.filter((u) => u.role === 'admin').length})</option>
+                  </select>
+                  <select style="width:auto;padding:7px 10px;font-size:12px;" onchange="state.userStatusFilter=this.value;render()">
+                    <option value="all" ${state.userStatusFilter === 'all' ? 'selected' : ''}>Semua Status</option>
+                    <option value="active" ${state.userStatusFilter === 'active' ? 'selected' : ''}>Aktif</option>
+                    <option value="inactive" ${state.userStatusFilter === 'inactive' ? 'selected' : ''}>Nonaktif</option>
+                  </select>
+                </div>
+                <span class="small muted">Menampilkan <strong>${statusFilteredUsers.length}</strong> akun</span>
+              </div>
+
+              ${detailUser ? (() => {
+                const detailReports = reports.filter((r) => r.studentUid === detailUser.uid);
+                const detailClass = classes.find((c) => c.id === detailUser.classId);
+                const guruClassNames = classes.filter((c) => (detailUser.teacherClassIds || []).includes(c.id)).map((c) => 'Kelas ' + c.name);
+                const guruKids = students.filter((s) => (detailUser.teacherClassIds || []).includes(s.classId));
+                const parentKidNames = getEffectiveParentKids(detailUser, users).map((s) => s.fullName + ' (Kelas ' + (s.className || '-') + ')');
+                const isSelf = detailUser.uid === currentUid;
+                return `<div class="card" style="border-color:var(--forest-200);background:var(--forest-50);">
+                  <div class="row-between mb-12">
+                    <div>
+                      <div class="kicker" style="margin:0;">Detail Akun · ${esc(ROLE_LABELS[detailUser.role])}</div>
+                      <h3 class="card-h3" style="margin-top:2px;">${esc(detailUser.fullName)}</h3>
+                    </div>
+                    <button class="btn btn-sm" onclick="state.detailUserUid='';render()">Tutup</button>
+                  </div>
+                  <div class="grid-2 small" style="gap:10px;">
+                    <div><span class="muted">Username:</span> <strong class="mono">${esc(detailUser.username)}</strong></div>
+                    <div><span class="muted">Status:</span> <strong class="${detailUser.isActive ? 'status-approved' : 'status-revision'}">${detailUser.isActive ? 'Aktif' : 'Nonaktif'}</strong></div>
+                    <div><span class="muted">Email:</span> ${esc(detailUser.email || '-')}</div>
+                    <div><span class="muted">Telepon:</span> ${esc(detailUser.phone || '-')}</div>
+                    ${detailUser.role === 'siswa' ? `
+                      <div><span class="muted">NIS:</span> ${esc(detailUser.studentNumber || '-')}</div>
+                      <div><span class="muted">NISN:</span> <span class="mono">${esc(detailUser.nisn || '-')}</span></div>
+                      <div style="grid-column:1/-1;"><span class="muted">Tempat/Tgl. Lahir:</span> ${esc(detailUser.birthPlaceDate || '-')}</div>
+                      <div><span class="muted">Kelas:</span> Kelas ${esc(detailUser.className || '-')} (Wali: ${esc((detailClass && detailClass.teacherName) || 'Belum ada')})</div>
+                      <div><span class="muted">Orang Tua:</span> ${esc(detailUser.parentName || 'Belum tertaut')}</div>
+                      <div><span class="muted">Total Laporan:</span> <strong>${detailReports.length}</strong> (${detailReports.filter((r) => r.status === 'approved').length} disetujui)</div>
+                    ` : ''}
+                    ${detailUser.role === 'guru' ? `
+                      <div><span class="muted">NIP / NUPTK:</span> ${esc(detailUser.employeeNo || '-')}</div>
+                      <div><span class="muted">Kelas Diampu:</span> ${esc(guruClassNames.join(', ') || 'Belum ditugaskan')} (${guruKids.length} siswa)</div>
+                    ` : ''}
+                    ${detailUser.role === 'orang_tua' ? `
+                      <div style="grid-column:1/-1;"><span class="muted">Anak Tertaut:</span> ${esc(parentKidNames.join(', ') || 'Belum ada anak tertaut')}</div>
+                    ` : ''}
+                    <div><span class="muted">UID:</span> <span class="mono">${esc(detailUser.uid)}</span></div>
+                  </div>
+                  <div class="row mt-16" style="justify-content:flex-end;">
+                    <button class="btn btn-sm" ${state.busy ? 'disabled' : ''} onclick="openAdminUser('${esc(detailUser.uid)}')">${icon('edit', 13)} Edit</button>
+                    <button class="btn btn-sm" ${state.busy ? 'disabled' : ''} onclick="resetAdminUserPassword('${esc(detailUser.uid)}')">${icon('key', 13)} Reset Pass</button>
+                    ${!isSelf ? `<button class="btn btn-sm" ${state.busy ? 'disabled' : ''} onclick="toggleAdminUserActive('${esc(detailUser.uid)}', ${detailUser.isActive ? 'false' : 'true'})">${detailUser.isActive ? 'Nonaktifkan' : 'Aktifkan'}</button>` : ''}
+                    ${!isSelf ? `<button class="btn btn-danger btn-sm" ${state.busy ? 'disabled' : ''} onclick="askDeleteUser('${esc(detailUser.uid)}')">${icon('trash', 13)} Hapus</button>` : ''}
+                  </div>
+                </div>`;
+              })() : ''}
+
+              ${state.editingUser ? `<div class="card" style="border-color:var(--forest-200);">
+                <h3 class="card-h3 mb-12">${state.editingUser.uid ? 'Edit Akun: ' + esc(state.editingUser.fullName) : 'Tambah Akun Pengguna Baru'}</h3>
+                <div class="grid-2">
+                  <div><label>Nama Lengkap</label><input id="au-name" value="${esc(state.editingUser.fullName)}" oninput="handleAdminNameInput(this.value)" placeholder="Contoh: Ahmad Fajar" /></div>
+                  <div><label>Peran</label><select id="au-role" onchange="handleAdminRoleChange(this.value)">
+                    ${['siswa','guru','orang_tua','admin'].map((r) => `<option value="${r}" ${state.editingUser.role === r ? 'selected' : ''}>${ROLE_LABELS[r]}</option>`).join('')}
+                  </select></div>
+                  <div><label>Username</label><input id="au-user" class="mono" value="${esc(state.editingUser.username)}" placeholder="${ROLE_PREFIX[state.editingUser.role]}nama" /></div>
+                  <div><label>Password ${state.editingUser.uid ? '(kosongkan jika tidak diubah)' : '(default: ' + DEFAULT_PASS[state.editingUser.role] + ')'}</label><input id="au-pass" type="text" class="mono" value="${esc(state.editingUser.password)}" /></div>
+                  <div><label>No. Telepon</label><input id="au-phone" value="${esc(state.editingUser.phone)}" /></div>
+                  <div><label>Email</label><input id="au-email" value="${esc(state.editingUser.email)}" /></div>
+                  ${state.editingUser.role === 'siswa' ? `
+                    <div><label>Kelas</label><select id="au-class">${classes.map((c) => `<option value="${esc(c.id)}" ${state.editingUser.classId === c.id ? 'selected' : ''}>Kelas ${esc(c.name)}</option>`).join('')}</select></div>
+                    <div><label>Orang Tua</label><select id="au-parent"><option value="">-- Belum ditautkan --</option>${parents.map((p) => `<option value="${esc(p.uid)}" ${state.editingUser.parentUid === p.uid ? 'selected' : ''}>${esc(p.fullName)}</option>`).join('')}</select></div>
+                    <div><label>NIS</label><input id="au-nis" value="${esc(state.editingUser.studentNumber || '')}" /></div>
+                    <div><label>NISN</label><input id="au-nisn" class="mono" maxlength="20" value="${esc(state.editingUser.nisn || '')}" placeholder="Contoh: 0154829101" /></div>
+                    <div style="grid-column:1/-1;"><label>Tempat/Tgl. Lahir</label><input id="au-ttl" maxlength="80" value="${esc(state.editingUser.birthPlaceDate || '')}" placeholder="Contoh: Bandung, 14 Mei 2016" /></div>
+                  ` : ''}
+                  ${state.editingUser.role === 'guru' ? `
+                    <div><label>NIP / NUPTK</label><input id="au-nip" value="${esc(state.editingUser.employeeNo)}" /></div>
+                    <div style="grid-column:1/-1;"><label>Kelas Diampu</label><div class="row">${classes.map((c) => `<label class="checkbox-row"><input class="adm-tc" type="checkbox" value="${esc(c.id)}" ${(state.editingUser.teacherClassIds || []).includes(c.id) ? 'checked' : ''}/>Kelas ${esc(c.name)}</label>`).join('')}</div></div>
+                  ` : ''}
+                  ${state.editingUser.role === 'orang_tua' ? `
+                    <div style="grid-column:1/-1;"><label>Tautkan Anak (Siswa)</label><div class="row">${students.map((s) => `<label class="checkbox-row"><input class="adm-ls" type="checkbox" value="${esc(s.uid)}" ${(state.editingUser.linkedStudentIds || []).includes(s.uid) ? 'checked' : ''}/>${esc(s.fullName)} (${esc(s.className)})</label>`).join('')}</div></div>
+                  ` : ''}
+                  <label class="checkbox-row"><input id="au-active" type="checkbox" ${state.editingUser.isActive ? 'checked' : ''}/> Akun Aktif</label>
+                </div>
+                <div class="row-end mt-16">
+                  <button class="btn" onclick="state.editingUser=null;render()">Batal</button>
+                  <button class="btn btn-primary" ${state.busy ? 'disabled' : ''} onclick="saveAdminUser()">${state.editingUser.uid ? 'Simpan Perubahan' : 'Buat Akun & Sinkronkan'}</button>
+                </div>
+              </div>` : ''}
+
+              <div class="table-wrap"><table>
+                <thead><tr><th>Nama</th><th>Username</th><th>Peran</th><th>Koneksi Otomatis</th><th>Status</th><th style="text-align:right;">Aksi</th></tr></thead>
+                <tbody>${statusFilteredUsers.length ? statusFilteredUsers.map((u) => {
+                  const sk = getSearchKey(u);
+                  const hidden = searchNeedle && !sk.includes(searchNeedle);
+                  const isSelf = u.uid === currentUid;
+                  return `<tr class="admin-user-row" data-search="${esc(sk)}" style="${hidden ? 'display:none;' : ''}${!u.isActive ? 'opacity:0.68;' : ''}">
+                    <td><strong>${esc(u.fullName)}</strong>${isSelf ? ' <span class="small muted">(Anda)</span>' : ''}</td>
+                    <td class="mono small">${esc(u.username)}</td>
+                    <td>${esc(ROLE_LABELS[u.role])}</td>
+                    <td class="small muted">${u.role === 'siswa' ? 'Kelas ' + esc(u.className || '-') + ' · Ortu: ' + esc(u.parentName || '-') : u.role === 'guru' ? 'Kelas: ' + esc((u.teacherClassIds || []).join(', ') || '-') : u.role === 'orang_tua' ? getEffectiveParentKids(u, users).length + ' anak tertaut' : 'Akses penuh'}</td>
+                    <td><span class="${u.isActive ? 'status-approved' : 'status-revision'}">${u.isActive ? 'Aktif' : 'Nonaktif'}</span></td>
+                    <td style="text-align:right;white-space:nowrap;">
+                      <div class="row" style="justify-content:flex-end;gap:4px;">
+                        <button class="btn btn-sm" title="Lihat Detail" onclick="openAdminUserDetail('${esc(u.uid)}')">${icon('eye', 13)} Detail</button>
+                        <button class="btn btn-soft btn-sm" title="Edit Akun" onclick="openAdminUser('${esc(u.uid)}')">${icon('edit', 13)} Edit</button>
+                        ${!isSelf ? `<button class="btn btn-danger btn-sm" title="Hapus Akun" ${state.busy ? 'disabled' : ''} onclick="askDeleteUser('${esc(u.uid)}')">${icon('trash', 13)}</button>` : ''}
+                      </div>
+                    </td>
+                  </tr>`;
+                }).join('') : '<tr><td colspan="6" class="muted text-center">Tidak ada akun yang cocok dengan filter.</td></tr>'}</tbody>
+              </table></div>
+              `;
+            })() : ''}
+
+            ${state.tab === 'kelas' ? `
+              <div>
+                <h2 style="font-size:19px;font-weight:700;margin-bottom:4px;">Rombongan Belajar</h2>
+                <p class="small muted mb-16">Daftar kelas aktif dan wali kelas yang terhubung otomatis.</p>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>Kelas</th><th>Tingkat</th><th>Tahun Ajaran</th><th>Wali Kelas</th><th>Jumlah Siswa</th><th>Status</th></tr></thead>
+                  <tbody>${classes.map((c) => `<tr>
+                    <td><strong>Kelas ${esc(c.name)}</strong></td><td>Tingkat ${esc(c.gradeLevel)}</td>
+                    <td>${esc(c.academicYear)}</td><td>${esc(c.teacherName || 'Belum ditugaskan')}</td>
+                    <td class="tabular">${students.filter((s) => s.classId === c.id).length} siswa</td>
+                    <td><span class="${c.isActive ? 'status-approved' : 'status-draft'}">${c.isActive ? 'Aktif' : 'Arsip'}</span></td>
+                  </tr>`).join('')}</tbody>
+                </table></div>
+              </div>
+            ` : ''}
+
+            ${state.tab === 'tema' ? `
+              <div>
+                <h2 style="font-size:19px;font-weight:700;margin-bottom:4px;">Tema Kebaikan Harian (Lampiran A)</h2>
+                <p class="small muted mb-16">Ubah jadwal atau teks tantangan kapan saja langsung di tab Google Sheets <span class="mono">kindness_themes</span>.</p>
+                <div class="grid-3">
+                  ${themes.map((th) => `<div class="card">
+                    ${renderThemeIllustration(th.illustrationKey || 'friends', 'theme-illus-sm')}
+                    <div class="kicker mt-12">${esc(th.weekdayLabel)}${th.status === 'conditional' ? ' · Kondisional' : ''}</div>
+                    <h3 class="card-h3">${esc(th.themeName)}</h3>
+                    <p class="small muted" style="margin:6px 0 0;">${esc(th.description)}</p>
+                  </div>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${state.tab === 'lencana' ? `
+              <div>
+                <h2 style="font-size:19px;font-weight:700;margin-bottom:4px;">Master Lencana Apresiasi</h2>
+                <p class="small muted mb-16">Lencana otomatis diberikan saat laporan kebaikan siswa disetujui guru.</p>
+                <div class="grid-2">${rewards.map((rw) => `<div class="card" style="display:flex;gap:14px;align-items:center;">
+                  <div style="width:44px;height:44px;border-radius:12px;background:var(--forest-50);border:1px solid var(--forest-100);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    ${icon('award', 22, '#146C43')}
+                  </div>
+                  <div>
+                    <div class="kicker" style="margin:0;">Syarat: ${rw.criteriaLeaves} daun disetujui</div>
+                    <h3 class="card-h3">${esc(rw.rewardName)}</h3>
+                    <p class="small muted" style="margin:4px 0 0;">${esc(rw.description)}</p>
+                  </div>
+                </div>`).join('')}</div>
+              </div>
+            ` : ''}
+
+            ${state.tab === 'identitas' ? `
+              <form onsubmit="saveSchoolIdentity(event)" class="card stack">
+                <div class="row-between">
+                  <div>
+                    <h2 style="font-size:19px;font-weight:700;">Identitas Lengkap Sekolah & Periode</h2>
+                    <p class="small muted" style="margin:2px 0 0;">Otomatis tampil pada kop surat cetak laporan PDF dan header aplikasi.</p>
+                  </div>
+                  <div style="min-width:160px;">
+                    <div class="row-between small muted mb-8"><span>Kelengkapan</span><strong style="color:var(--forest-700);">${completeness.percent}%</strong></div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${completeness.percent}%;"></div></div>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div><label>Nama Sekolah</label><input name="school_name" value="${esc(settings.school_name || '')}" /></div>
+                  <div><label>NPSN</label><input name="npsn" value="${esc(settings.npsn || '')}" /></div>
+                  <div><label>Jenjang/Status</label><input name="school_level" value="${esc(settings.school_level || '')}" /></div>
+                  <div><label>Alamat</label><input name="address" value="${esc(settings.address || '')}" /></div>
+                  <div><label>Kota / Kabupaten</label><input name="city" value="${esc(settings.city || '')}" /></div>
+                  <div><label>Provinsi</label><input name="province" value="${esc(settings.province || '')}" /></div>
+                  <div><label>Kode Pos</label><input name="postal_code" value="${esc(settings.postal_code || '')}" /></div>
+                  <div><label>Telepon</label><input name="school_phone" value="${esc(settings.school_phone || '')}" /></div>
+                  <div><label>Email Sekolah</label><input name="school_email" value="${esc(settings.school_email || '')}" /></div>
+                  <div><label>Website</label><input name="website" value="${esc(settings.website || '')}" /></div>
+                  <div><label>Nama Kepala Sekolah</label><input name="principal_name" value="${esc(settings.principal_name || '')}" /></div>
+                  <div><label>NIP Kepala Sekolah</label><input name="principal_nip" value="${esc(settings.principal_nip || '')}" /></div>
+                  <div><label>Koordinator Program</label><input name="coordinator_name" value="${esc(settings.coordinator_name || '')}" /></div>
+                  <div><label>Motto Sekolah</label><input name="motto" value="${esc(settings.motto || '')}" /></div>
+                  <div><label>Tahun Ajaran</label><input name="academic_year" value="${esc(settings.academic_year || '')}" /></div>
+                  <div><label>Semester</label><input name="semester" value="${esc(settings.semester || 'Ganjil')}" /></div>
+                  <div><label>Mulai Periode</label><input type="date" name="period_start" value="${esc(settings.period_start || '')}" /></div>
+                  <div><label>Selesai Periode</label><input type="date" name="period_end" value="${esc(settings.period_end || '')}" /></div>
+                </div>
+                <label class="checkbox-row"><input type="checkbox" name="saturday_active" ${settings.saturday_active === 'true' ? 'checked' : ''}/> Aktifkan tema Sabtu (Aku Sayang Keluarga)</label>
+                <div><button type="submit" class="btn btn-primary" ${state.busy ? 'disabled' : ''}>Simpan Identitas Sekolah</button></div>
+              </form>
+            ` : ''}
+
+            ${state.tab === 'teks' ? `
+              <div>
+                <div class="row-between mb-12">
+                  <div>
+                    <h2 style="font-size:19px;font-weight:700;">Teks Desain Aplikasi (sheet: ui_texts)</h2>
+                    <p class="small muted" style="margin:2px 0 0;">Seluruh tulisan di aplikasi dapat diubah langsung dari sini atau di tab Google Sheets <span class="mono">ui_texts</span>.</p>
+                  </div>
+                  <input placeholder="Cari tulisan atau kunci teks..." value="${esc(state.textSearch)}" oninput="filterUiTextRows(this.value)" style="max-width:280px;" />
+                </div>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>Bagian / Keterangan</th><th>Tulisan di Aplikasi</th><th>Aksi</th></tr></thead>
+                  <tbody>${(state.ws.uiTextRows || []).map((r) => {
+                    const sk = (r.key + ' ' + r.labelInfo + ' ' + r.textValue).toLowerCase();
+                    const hidden = state.textSearch && !sk.includes(state.textSearch.toLowerCase());
+                    return `<tr class="ui-text-row" data-search="${esc(sk)}" style="${hidden ? 'display:none;' : ''}">
+                      <td style="width:28%;"><div class="small muted">${esc(r.section)} · <span class="mono">${esc(r.key)}</span></div><div class="small">${esc(r.labelInfo)}</div></td>
+                      <td><input id="uit-${esc(r.key)}" value="${esc(r.textValue)}" /></td>
+                      <td style="width:90px;"><button class="btn btn-soft btn-sm" onclick="saveUiTextRow('${esc(r.key)}')">Simpan</button></td>
+                    </tr>`;
+                  }).join('')}</tbody>
+                </table></div>
+              </div>
+            ` : ''}
+
+            ${state.tab === 'sinkron' ? (() => {
+              const sc = state.syncConfig;
+              const counts = (sc && sc.counts) || {};
+              const logs = (sc && sc.logs) || [];
+              return `<div class="stack">
+                <div class="card stack">
+                  <div class="row-between">
+                    <div>
+                      <h2 style="font-size:19px;font-weight:700;">Sinkronisasi Dua Arah Firebase ↔ Google Sheets</h2>
+                      <p class="small muted" style="margin:2px 0 0;">Hubungkan Spreadsheet ini dengan aplikasi web Firebase agar data selalu selaras dua arah.</p>
+                    </div>
+                    <button class="btn btn-sm" ${state.syncLoading ? 'disabled' : ''} onclick="loadSyncConfig()">${icon('refresh', 14)} ${state.syncLoading ? 'Memuat...' : 'Segarkan'}</button>
+                  </div>
+
+                  ${state.syncError ? `<div class="alert alert-error">${esc(state.syncError)}</div>` : ''}
+
+                  <div class="alert alert-success">
+                    <strong>Webhook Sinkronisasi Aktif</strong> — Siap menerima permintaan dari aplikasi Firebase${sc && sc.spreadsheetName ? ' untuk Spreadsheet <strong>' + esc(sc.spreadsheetName) + '</strong>' : ''}. Password akun tidak pernah diekspor dari Google Sheets.
+                  </div>
+
+                  <div class="grid-2">
+                    <div>
+                      <label>URL Web App Apps Script (akhiran /exec)</label>
+                      <div class="row" style="flex-wrap:nowrap;">
+                        <input id="sync-url-input" class="mono small" readonly value="${esc((sc && sc.webAppUrl) || '')}" placeholder="Salin URL /exec dari menu Deploy → Kelola deployment" />
+                        <button type="button" class="btn btn-sm" ${!(sc && sc.webAppUrl) ? 'disabled' : ''} onclick="copyInputValue('sync-url-input', 'URL Web App')">${icon('copy', 14)} Salin</button>
+                      </div>
+                      ${!(sc && sc.webAppUrl) ? '<div class="small muted" style="margin-top:4px;">Jika kosong, buka menu Apps Script: Deploy → Kelola deployment → salin URL Web App berakhiran <strong>/exec</strong>.</div>' : ''}
+                    </div>
+                    <div>
+                      <label>Token Sinkronisasi Rahasia (Admin Only)</label>
+                      <div class="row" style="flex-wrap:nowrap;">
+                        <input id="sync-secret-input" class="mono small" type="${state.syncSecretVisible ? 'text' : 'password'}" readonly value="${esc((sc && sc.syncSecret) || '')}" placeholder="Memuat token..." />
+                        <button type="button" class="btn btn-sm" title="Tampilkan/Sembunyikan" onclick="toggleSyncSecretVis()">${icon(state.syncSecretVisible ? 'eyeOff' : 'eye', 14)}</button>
+                        <button type="button" class="btn btn-sm" ${!(sc && sc.syncSecret) ? 'disabled' : ''} onclick="copyInputValue('sync-secret-input', 'Token Sinkronisasi')">${icon('copy', 14)} Salin</button>
+                      </div>
+                      <div class="row mt-8" style="justify-content:space-between;">
+                        <span class="small muted">Jaga kerahasiaan token ini. Jangan bagikan ke siswa atau orang tua.</span>
+                        <button type="button" class="btn btn-danger btn-sm" ${state.syncLoading ? 'disabled' : ''} onclick="rotateSyncSecret()">${icon('key', 13)} Buat Token Baru</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="card" style="background:var(--bg);padding:14px 16px;">
+                    <div class="small" style="font-weight:700;color:var(--ink);margin-bottom:6px;">Panduan Koneksi Cepat (3 Langkah)</div>
+                    <ol class="small muted" style="margin:0;padding-left:18px;line-height:1.7;">
+                      <li>Pastikan kode terbaru sudah di-deploy di Apps Script: <strong>Deploy → Kelola deployment → Edit → Versi baru → Deploy</strong> (akses: Siapa saja / Anyone).</li>
+                      <li>Buka aplikasi web Firebase sebagai <strong>Admin</strong>, lalu masuk ke menu <strong>Sinkronisasi Sheets</strong>.</li>
+                      <li>Tempel <strong>URL Web App (/exec)</strong> dan <strong>Token Sinkronisasi</strong> di atas, simpan, lalu klik <strong>Uji Koneksi</strong> dan <strong>Sinkron Dua Arah</strong>.</li>
+                    </ol>
+                    <div class="small muted mt-8">Firebase Project: <span class="mono">${esc((sc && sc.firebaseProjectId) || 'infra-bucksaw-4nn32')}</span> · Database: <span class="mono">${esc((sc && sc.firebaseDatabaseId) || 'ai-studio-16e32805-dae8-48c3-b7b7-3aaf04832523')}</span></div>
+                  </div>
+                </div>
+
+                <div class="card stack">
+                  <h3 class="card-h3">Jumlah Data per Sheet Saat Ini</h3>
+                  <div class="grid-4">
+                    <div class="card" style="padding:14px;"><div class="small muted">Admin &amp; Guru</div><div class="metric-val">${counts.usersAdminGuru !== undefined ? counts.usersAdminGuru : users.filter((u) => u.role === 'admin' || u.role === 'guru').length}</div><div class="small muted mono" style="font-size:10px;margin-top:2px;">users_admin_guru</div></div>
+                    <div class="card" style="padding:14px;"><div class="small muted">Siswa</div><div class="metric-val">${counts.usersSiswa !== undefined ? counts.usersSiswa : users.filter((u) => u.role === 'siswa').length}</div><div class="small muted mono" style="font-size:10px;margin-top:2px;">users_siswa</div></div>
+                    <div class="card" style="padding:14px;"><div class="small muted">Orang Tua</div><div class="metric-val">${counts.usersOrangTua !== undefined ? counts.usersOrangTua : users.filter((u) => u.role === 'orang_tua').length}</div><div class="small muted mono" style="font-size:10px;margin-top:2px;">users_orang_tua</div></div>
+                    <div class="card" style="padding:14px;"><div class="small muted">Rombongan Belajar</div><div class="metric-val">${counts.classes !== undefined ? counts.classes : classes.length}</div></div>
+                    <div class="card" style="padding:14px;"><div class="small muted">Tema Kebaikan</div><div class="metric-val">${counts.themes !== undefined ? counts.themes : themes.length}</div></div>
+                    <div class="card" style="padding:14px;"><div class="small muted">Master Lencana</div><div class="metric-val">${counts.rewards !== undefined ? counts.rewards : rewards.length}</div></div>
+                    <div class="card" style="padding:14px;"><div class="small muted">Laporan Kebaikan</div><div class="metric-val green">${counts.reports !== undefined ? counts.reports : reports.length}</div></div>
+                    <div class="card" style="padding:14px;"><div class="small muted">Lencana Siswa</div><div class="metric-val">${counts.studentRewards !== undefined ? counts.studentRewards : '-'}</div></div>
+                    <div class="card" style="padding:14px;"><div class="small muted">Notifikasi</div><div class="metric-val">${counts.notifications !== undefined ? counts.notifications : '-'}</div></div>
+                    <div class="card" style="padding:14px;"><div class="small muted">Pengaturan Sekolah</div><div class="metric-val">${counts.settings !== undefined ? counts.settings : '-'}</div></div>
+                  </div>
+                </div>
+
+                <div class="card stack">
+                  <h3 class="card-h3">Riwayat Sinkronisasi Terbaru (sheet: sync_logs)</h3>
+                  <div class="table-wrap"><table>
+                    <thead><tr><th>Waktu</th><th>Arah / Aksi</th><th>Sumber</th><th>Ringkasan</th><th>Status</th></tr></thead>
+                    <tbody>${logs.length ? logs.map((lg) => `<tr>
+                      <td class="mono small" style="white-space:nowrap;">${esc(lg.timestamp)}</td>
+                      <td class="small"><strong>${esc(lg.direction)}</strong></td>
+                      <td class="mono small">${esc(lg.source)}</td>
+                      <td class="small muted">${esc(lg.summary)}</td>
+                      <td><span class="${lg.status === 'ok' ? 'status-approved' : 'status-revision'}">${lg.status === 'ok' ? 'Berhasil' : esc(lg.status)}</span></td>
+                    </tr>`).join('') : '<tr><td colspan="5" class="muted text-center">Belum ada riwayat sinkronisasi.</td></tr>'}</tbody>
+                  </table></div>
+                </div>
+              </div>`;
+            })() : ''}
+          </section>
+        </div>
+        ${renderSignature(settings, settings.coordinator_name)}
+      </div>`;
+    }
+
+    // ========================================================================
+    // MAIN RENDER (mirrors App.tsx)
+    // ========================================================================
+    function render() {
+      const root = document.getElementById('app');
+      if (!root) return;
+      try {
+        if (state.loading) {
+          root.innerHTML = `<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:14px;gap:12px;">
+            ${renderMark(40)}
+            <span>Memuat TURI TUKAN...</span>
+          </div>`;
+          return;
+        }
+        if (!state.ws) {
+          root.innerHTML = renderLanding();
+          return;
+        }
+        const actualUser = state.ws.user;
+        const isActualAdmin = actualUser.role === 'admin';
+        const activeRole = isActualAdmin ? state.viewRole : actualUser.role;
+        const activeUser = getActiveUser();
+        const roleCandidates = isActualAdmin && state.viewRole !== 'admin'
+          ? (state.ws.adminUsers || []).filter((u) => u.role === state.viewRole)
+          : [];
+
+        const body = activeRole === 'admin' && isActualAdmin ? renderAdminView()
+          : activeRole === 'guru' ? renderTeacherView(activeUser)
+          : activeRole === 'orang_tua' ? renderParentView(activeUser)
+          : renderStudentView(activeUser);
+
+        root.innerHTML = `
+        <header class="topbar no-print">
+          <div class="container-wide topbar-inner">
+            <div class="brand">${renderMark(28)} <span>${esc(t('app_title', 'TURI TUKAN'))}</span></div>
+            <div class="header-meta">
+              <span>${esc((state.ws.settings && state.ws.settings.school_name) || 'SDN Harapan Nusantara')}</span>
+              <span>·</span>
+              <span style="color:var(--ink);font-weight:500;">${esc(activeUser.fullName)}</span>
+              <span>·</span>
+              <span>${esc(ROLE_LABELS[activeRole] || activeRole)}</span>
+            </div>
+            <button class="btn btn-sm" onclick="handleLogout()">${icon('logout', 14)} ${esc(t('btn_logout', 'Keluar'))}</button>
+          </div>
+        </header>
+        ${isActualAdmin ? `<div class="preview-strip no-print">
+          <div class="container-wide preview-strip-inner">
+            <div class="row">
+              <span class="small" style="font-weight:600;color:var(--forest-700);">Uji Coba Peran & Koneksi Akun</span>
+              ${roleCandidates.length ? `<select class="preview-select" aria-label="Pilih akun untuk pratinjau" onchange="state.previewUserUid=this.value;state.parentChildUid='';render()">
+                ${roleCandidates.map((c) => `<option value="${esc(c.uid)}" ${state.previewUserUid === c.uid ? 'selected' : ''}>${esc(c.fullName)}${c.role === 'siswa' && c.className ? ' (Kelas ' + esc(c.className) + ')' : ''}${c.role === 'guru' ? ' (' + (c.teacherClassIds || []).length + ' kelas)' : ''}${c.role === 'orang_tua' ? ' (' + getEffectiveParentKids(c, state.ws.adminUsers || []).length + ' anak)' : ''}</option>`).join('')}
+              </select>` : ''}
+            </div>
+            <div class="preview-pill-group">
+              ${['admin','guru','orang_tua','siswa'].map((r) => `<button class="preview-pill-btn ${activeRole === r ? 'active' : ''}" onclick="setAdminPreviewRole('${r}')">${ROLE_LABELS[r]}</button>`).join('')}
+            </div>
+          </div>
+        </div>` : ''}
+        <main>${body}</main>`;
+      } catch (err) {
+        root.innerHTML = `<div style="max-width:560px;margin:60px auto;padding:20px;border:1px solid #FECACA;background:#FEF2F2;color:#991B1B;border-radius:12px;font-family:sans-serif;font-size:13px;">
+          <strong>Gagal menampilkan halaman:</strong><br/>${esc(err && err.message ? err.message : String(err))}
+          <div style="margin-top:12px;"><button class="btn" onclick="handleLogout()">Kembali ke Halaman Masuk</button></div>
+        </div>`;
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  </script>
+</body>
+</html>

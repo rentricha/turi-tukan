@@ -1,0 +1,6 @@
+{
+  "name": "TURI TUKAN — Satu Hari Satu Kebaikan",
+  "description": "Aplikasi pembiasaan dan pemantauan karakter positif untuk peserta didik Sekolah Dasar berbasis peran Siswa, Guru, Orang Tua, dan Admin Sekolah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
