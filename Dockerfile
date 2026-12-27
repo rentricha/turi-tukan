@@ -6,7 +6,7 @@ WORKDIR /app
 # Install dependencies with BuildKit cache (repo uses bun.lock without package-lock.json)
 COPY package.json ./
 RUN --mount=type=cache,target=/root/.npm \
-    npm install --no-audit --no-fund --loglevel=error
+    npm install --no-audit --no-fund --legacy-peer-deps --loglevel=error
 
 # Copy app source and build static assets
 COPY . .
